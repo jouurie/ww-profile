@@ -184,9 +184,9 @@
     var previews = [
       '../WW/intro-preview/elyn.html?v=20261024-font-preview1',
       '../WW/intro-preview/elyn.bundle.js?v=20261024-font-preview1',
-      '../WW/status-preview/elyn.html?v=20261219-text-only',
-      '../WW/status-preview/nody.html?v=20261219-text-only',
-      '../WW/status-preview/elyn.bundle.js?v=20261219-text-only',
+      '../WW/status-preview/elyn.html?v=20261219-pinball',
+      '../WW/status-preview/nody.html?v=20261219-pinball',
+      '../WW/status-preview/elyn.bundle.js?v=20261219-pinball',
       '../WW/status-preview/nody.bundle.js?v=20261219-text-only'
     ];
     function warmArea() {
