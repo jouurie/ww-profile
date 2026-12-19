@@ -1,0 +1,318 @@
+/* The color previews supply their own base. Shared guide styles follow below. */
+:where(html[data-ww-layout="full"]) #main > #guide .ww-section-head {
+  --guide-stamp-size:62px;
+  position:relative; min-height:var(--guide-stamp-size);
+  padding-inline-end:84px; padding-bottom:14px; border-bottom:3px solid var(--brass);
+}
+:where(html[data-ww-layout="full"]) #main > #guide .ww-section-head::after {
+  content:"DOC\A 379"; white-space:pre;
+  position:absolute; top:0; right:4px; inset-inline-start:auto; margin:0;
+  box-sizing:border-box; width:var(--guide-stamp-size); height:var(--guide-stamp-size);
+  display:grid; place-items:center; text-align:center;
+  border:2px solid var(--stamp-red); color:var(--stamp-red);
+  font:700 12px/1.2 var(--font-mono); transform:rotate(-7deg); pointer-events:none;
+}
+@media (max-width:600px) {
+  :where(html[data-ww-layout="full"]) #main > #guide .ww-section-head {
+    --guide-stamp-size:48px; padding-inline-end:62px;
+  }
+  :where(html[data-ww-layout="full"]) #main > #guide .ww-section-head::after { font-size:10px; }
+}
+
+/* One selected source at a time, with item-local folder tabs. */
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module.ww-guide {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:24px; align-items:start;
+  background:transparent; color:var(--paper);
+}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module > nav.wg-directory {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:14px; min-width:0;
+  position:static; max-height:none; margin:0; padding:14px 12px;
+  background:var(--ink-panel); color:var(--paper);
+  border:1px solid var(--brass-line); border-top:3px solid var(--brass);
+}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-directory-group {
+  display:flex; flex-direction:column; gap:14px;
+}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-directory-heading {
+  margin:0; padding-bottom:6px; color:var(--brass); border-bottom:1px solid var(--brass-line);
+}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-directory-heading::after { content:none; }
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-directory .wg-item-selector {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; margin:0;
+}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-item-selector button {
+  min-height:40px; height:auto; max-height:none; justify-content:flex-start; flex-wrap:wrap;
+  text-align:left; overflow-wrap:anywhere; background:transparent;
+  border:0; border-left:3px solid transparent; border-radius:0; color:var(--muted);
+}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-item-selector button[aria-selected="true"] {
+  border-left-color:var(--stamp-red); background:var(--ink-cab);
+  color:var(--paper-bright); box-shadow:none; font-weight:700;
+}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-item-selector button:focus-visible {
+  outline:2px solid var(--paper); outline-offset:-2px;
+}
+@media (min-width:960px) {
+  :where(html[data-ww-layout="full"]) #guide #ww-guide-module.ww-guide {
+    grid-template-columns:minmax(220px,260px) minmax(0,1fr);
+  }
+  :where(html[data-ww-layout="full"]) #guide #ww-guide-module > nav.wg-directory {
+    position:sticky; top:calc(var(--site-header-height,124px) + 16px);
+    max-height:calc(100dvh - var(--site-header-height,124px) - 32px);
+    box-sizing:border-box; overflow-y:auto;
+  }
+  :where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-directory .wg-item-selector {
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+:where(html:not([data-ww-layout="guide-color"])) #guide.ww-guide-ready{width:calc(100% - 80px);max-width:1360px;margin-inline:auto;padding:32px;box-sizing:border-box;min-height:0;background:var(--paper);color:var(--ink)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide{--wg-paper:var(--paper);--wg-ink:var(--ink);--wg-line:var(--brass,var(--line));display:flex;flex-direction:column;min-width:0;background:var(--paper);color:var(--ink);font:var(--ww-body-size,13px)/1.75 var(--font-body)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide [hidden]{display:none}
+:where(html:not([data-ww-layout="guide-color"])) #guide #ww-guide-module .wg-entry-head>h3:focus{outline:none}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide button{cursor:pointer;font:inherit;color:inherit}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide button:focus-visible,:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide a:focus-visible{outline:2px solid var(--wg-ink);outline-offset:3px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-groups{display:flex;border-bottom:2px solid var(--wg-ink);overflow-x:auto;flex-shrink:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-groups button{display:flex;align-items:center;justify-content:center;white-space:nowrap;border:1px solid var(--wg-line);border-bottom:0;border-radius:3px 3px 0 0;background:var(--paper)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-groups button[aria-selected=true]{color:var(--paper);border-color:var(--red);background:var(--red)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-selector{display:flex;gap:8px;overflow-y:hidden;height:52px;min-height:52px;box-sizing:border-box}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-selector::-webkit-scrollbar{display:none}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-selector button{display:flex;align-items:center;justify-content:center;gap:6px;height:48px;box-sizing:border-box;padding:4px 10px;border:1px solid var(--wg-line);border-radius:2px;line-height:1.35}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-selector button[aria-selected=true]{font-weight:600;box-shadow:inset 0 -3px var(--red)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-category-platform-badge{display:inline-flex;align-items:center;justify-content:center;border:1px solid currentColor;font-weight:600}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-platform-slot{height:44px;flex:none}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-category-platforms{height:44px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-category-platforms button{height:44px;box-sizing:border-box;min-width:112px;font-weight:600}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-control-panel{border:1px solid transparent;min-width:0;background:var(--paper)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-control-panel.wg-folder-panel{border-color:var(--wg-ink)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-preparing{margin:0;font-size:var(--ww-body-size,13px);line-height:1.8}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-neutral-platform{box-sizing:border-box;font-size:var(--ww-body-size,13px);line-height:1.8}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-neutral-platform h3,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-neutral-platform h4{margin:0 0 12px;font:600 20px/1.5 var(--font-label)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-neutral-platform p{margin:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-copy-control{display:inline-flex;gap:9px;align-items:center;margin-top:12px;vertical-align:middle}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-copy-control button{padding:6px 12px;border:1px solid var(--wg-line);border-radius:2px;background:transparent;font-size:14px;line-height:1.5;font-weight:600}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-copy-control [role=status]{font-size:12px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-linked-source{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:20px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-linked-source .wg-copy-control{margin-top:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-prompt-block{min-width:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-summary-prompt{margin-top:20px;padding-top:18px;border-top:1px solid var(--wg-line);max-width:95ch}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-summary-prompt p{font-size:var(--ww-body-size,13px);line-height:1.85;margin:0 0 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-command-group>h4{margin:0 0 14px;font-size:19px;line-height:1.5}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-command-row{display:grid;grid-template-columns:minmax(200px,.85fr) minmax(0,1.5fr);gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--wg-line)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-command-description{font-size:var(--ww-body-size,13px);line-height:1.8}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-command-description small{display:block;margin-top:7px;font-size:13px;line-height:1.6}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-command-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-command-token{display:flex;align-items:center;flex-wrap:wrap;min-width:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-platform-label{display:inline-flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;border:1px solid currentColor;padding:1px 7px;background:var(--wg-ink);font:600 12px/1.5 var(--font-label)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-platform-label.wg-elyn{color:var(--cyan,var(--paper))}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-platform-label.wg-nody{color:var(--red)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-command-token code{font-size:var(--ww-body-size,13px);white-space:nowrap;color:var(--wg-ink)}
+:where(html:not([data-ww-layout="guide-color"])) body:has(.wg-play-dialog[open]){overflow:hidden}
+:where(html:not([data-ww-layout="guide-color"])) body>dialog.wg-play-dialog{box-sizing:border-box;width:min(480px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0 20px 20px;border:1px solid var(--brass);border-radius:3px;background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain;font:var(--ww-body-size,13px)/1.75 var(--font-body)}
+:where(html:not([data-ww-layout="guide-color"])) .wg-play-dialog::backdrop{background:rgba(5,4,4,.84)}
+:where(html:not([data-ww-layout="guide-color"])) .wg-play-dialog>header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;background:var(--paper)}
+:where(html:not([data-ww-layout="guide-color"])) .wg-play-dialog h2{margin:0;font:600 18px/1.5 var(--font-label)}
+:where(html:not([data-ww-layout="guide-color"])) .wg-play-dialog header button{display:grid;place-items:center;width:44px;height:44px;padding:10px;border:1px solid transparent;border-radius:2px;background:transparent;color:var(--ink);cursor:pointer}
+:where(html:not([data-ww-layout="guide-color"])) .wg-play-dialog header button:is(:hover,:active){border-color:var(--red);color:var(--red)}
+:where(html:not([data-ww-layout="guide-color"])) .wg-play-dialog header button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+:where(html:not([data-ww-layout="guide-color"])) .wg-play-dialog header svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+:where(html:not([data-ww-layout="guide-color"])) .wg-play-dialog>img{display:block;width:100%;height:auto;border-radius:2px}
+:where(html:not([data-ww-layout="guide-color"])) .wg-play-dialog>p{margin:16px 0 0;word-break:keep-all;overflow-wrap:break-word}
+@media (max-width:500px) {
+  :where(html:not([data-ww-layout="guide-color"])) body>dialog.wg-play-dialog{padding-inline:12px;padding-bottom:16px}
+  :where(html:not([data-ww-layout="guide-color"])) .wg-play-dialog>header{min-height:56px}
+}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-preview{margin-bottom:28px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-preview-body{padding:12px;border:1px solid var(--wg-ink);background:var(--paper);min-width:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-frame{color-scheme:normal;display:block;width:100%;height:560px;border:0;overflow:hidden}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-notes{margin-top:28px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;align-items:start;min-width:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-input-stack{display:grid;gap:18px;min-width:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-status-card{min-width:0;padding:18px;border:1px solid var(--wg-line);background:var(--paper)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-status-card h4{margin:0 0 14px;font:600 19px/1.5 var(--font-label)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-status-card h5{margin:16px 0 8px;font:600 15px/1.6 var(--font-label)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-status-card p{margin:0 0 10px;font:var(--ww-body-size,13px)/1.65 var(--font-body);word-break:keep-all;overflow-wrap:anywhere}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-status-card p:last-child{margin-bottom:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-code{min-width:0;max-width:100%;margin:12px 0 0;padding:12px;border:1px solid var(--wg-line);box-sizing:border-box;font:14px/1.65 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-copy-control{margin-top:10px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-status-field-table{width:100%;table-layout:fixed;border-collapse:collapse;font:15px/1.6 var(--font-body)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-status-field-table :is(th,td){border-bottom:1px solid var(--wg-line);text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:keep-all}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-status-field-table thead th{font-family:var(--font-label);border-bottom:2px solid var(--wg-ink)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-status-field-table tbody th{font-weight:400}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-status-field-notes{margin-top:16px;padding-top:14px;border-top:1px solid var(--wg-line)}
+@media (max-width:600px) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:650px) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-status-card{padding:14px}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-guide .wg-status-field-table :is(th,td){padding-top:8px;padding-bottom:8px}
+}
+@media (hover:hover) and (pointer:fine) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide button:hover{filter:brightness(1.08);text-decoration:none}
+}
+@media (hover:none),(pointer:coarse),(pointer:none) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide button:active{filter:brightness(1.08);text-decoration:none}
+}
+@media (max-width:850px) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-command-row{grid-template-columns:minmax(0,1fr);gap:12px}
+}
+@media (max-width:650px) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-command-pair{grid-template-columns:minmax(0,1fr);gap:12px}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-status-preview-body{padding:6px}
+}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-content,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-item{width:100%;min-width:0;box-sizing:border-box}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-entry-head{margin:0 0 22px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-entry-head h3{display:flex;gap:10px;align-items:center;margin:0;font-size:24px;line-height:1.45}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-recommended{flex:none;margin-inline:4px;color:var(--red);vertical-align:middle}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-inline-recommendation{display:flex;align-items:baseline;gap:10px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-inline-recommendation .wg-recommended{margin-inline:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-local-tabs{position:relative;z-index:1;display:flex;gap:6px;margin:0 0 -1px;padding-left:12px;box-sizing:border-box}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-local-tabs button{position:relative;min-width:76px;padding:8px 17px;border:1px solid var(--wg-line);border-radius:5px 5px 0 0;background:var(--paper)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-local-tabs button[aria-selected=true]{border-color:var(--wg-ink);border-bottom-color:var(--paper);color:var(--red);z-index:2}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-local-platform>[data-wg-local-page]{padding:24px;border:1px solid var(--wg-ink);min-width:0;box-sizing:border-box;background:var(--paper)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-local-empty p{margin:0;font-size:var(--ww-body-size,13px)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-pieces{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-section,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-fragment{min-width:0;border-top:1px solid var(--wg-line);padding-top:18px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-section>h4,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-fragment>h4,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-setting>h4,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-section>h4,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-support-section>h4{margin:0 0 16px;font-size:19px;line-height:1.5}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-pieces h5{margin:0 0 10px;font-size:17px;line-height:1.5}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-pieces p,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-start-plan p,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-support-unit p{margin:0 0 12px;font-size:var(--ww-body-size,13px);line-height:1.8;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-pieces p:last-child,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-support-unit p:last-child{margin-bottom:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-units{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-left:16px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-unit+.wg-unit{padding-top:16px;border-top:1px solid var(--wg-line)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-inline-label{margin-right:10px;font-weight:600}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-value{font-size:var(--ww-body-size,13px)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-preface{min-width:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-summary-pieces{display:grid;gap:22px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-short-pieces{grid-template-columns:repeat(3,minmax(0,1fr))}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-code{font:14px/1.75 var(--font-mono);white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-code code{font:inherit}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-resource-link{color:inherit;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-copy-row{display:flex;gap:12px;align-items:center;margin-top:26px;padding-top:18px;border-top:1px solid var(--wg-line);background:transparent;color:inherit}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-copy-row button{padding:8px 13px;border:1px solid var(--wg-line);background:transparent}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-copy-row span{font-size:13px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-progress-lines{display:grid;gap:22px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-progress-lines p{margin:0;display:grid;grid-template-columns:110px minmax(0,1fr);column-gap:16px;font-size:var(--ww-body-size,13px);line-height:1.9;padding-bottom:22px;border-bottom:1px solid var(--wg-line)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-progress-lines .wg-inline-label{margin-right:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-play-list{columns:2;column-gap:48px;margin:0;padding-left:30px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-play-list li{break-inside:avoid;margin:0 0 17px;padding-left:8px;font-size:var(--ww-body-size,13px);line-height:1.85}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-play-list li::marker{color:var(--red);font-weight:600}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-setting{margin-bottom:30px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-start-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-start-metrics article{min-width:0;padding-right:18px;border-right:1px solid var(--wg-line)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-start-metrics article:last-child{border-right:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-start-metrics .wg-keyvalue{margin:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-start-metrics .wg-inline-label{display:block;font-size:var(--ww-body-size,13px);margin-bottom:12px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-start-metrics .wg-value{display:block;font-size:clamp(24px,2.5vw,36px);font-weight:600;white-space:nowrap;line-height:1.3}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-start-plan{margin-top:20px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-section{border-top:1px solid var(--wg-line);padding-top:22px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-grid{display:grid;align-items:start}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-card{border-top:3px solid var(--wg-ink);min-width:0;background:var(--paper)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-card>header{display:flex;gap:8px;align-items:flex-start;justify-content:space-between;margin-bottom:16px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-card h4{margin:0;line-height:1.45;overflow-wrap:anywhere}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-card .wg-recommended{margin-left:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-setting{padding-bottom:14px;border-bottom:1px solid var(--wg-line);margin-bottom:14px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-setting>span{display:block;font-size:12px;margin-bottom:5px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-setting>strong{display:block;line-height:1.45;color:var(--red)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-card section+section{margin-top:14px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-card h5{margin:0 0 7px;line-height:1.5}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-card p{margin:0 0 8px;font-size:var(--ww-body-size,13px);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-caution{border-left:2px solid var(--red);padding-left:10px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-support{display:grid}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-support-section{border-top:1px solid var(--wg-line)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-support-units{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-support-unit{min-width:0;border-bottom:1px solid var(--wg-line)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-support-unit h5{margin:0 0 10px;font-size:17px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-support-definition{display:grid;align-items:baseline}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-support-label{font-family:var(--font-label);line-height:1.8}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-support-value,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-support-statement{font-size:var(--ww-body-size,13px);line-height:2;word-break:keep-all;overflow-wrap:anywhere}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-highlight{background:var(--brass);color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-model-separator{white-space:pre-wrap}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide :is(h3,h4,h5,button,.wg-inline-label,.wg-model-setting>span){font-family:var(--font-label)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide code{font-family:var(--font-mono)}
+@media (max-width:1100px) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide.ww-guide-ready{width:calc(100% - 48px);padding:26px}
+}
+@media (max-width:850px) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide.ww-guide-ready{width:calc(100% - 32px);padding:20px}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-start-metrics .wg-value{font-size:clamp(18px,3.2vw,28px)}
+}
+@media (max-width:650px) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-groups button{font-size:14px}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-selector{gap:5px}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-selector button{font-size:15px;padding:8px 10px}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-local-platform>[data-wg-local-page]{padding:16px}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-short-pieces,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-support-units{grid-template-columns:minmax(0,1fr)}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-play-list{columns:1}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-progress-lines p{display:block}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-progress-lines .wg-inline-label{display:block;margin-bottom:8px}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-start-metrics{gap:12px}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-start-metrics article{padding-right:10px}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-start-metrics .wg-value{white-space:normal;font-size:20px}
+}
+@media (max-width:420px) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide.ww-guide-ready{width:calc(100% - 24px);padding:16px}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .wg-local-tabs{padding-left:8px}
+}
+
+/* Hierarchy is category tabs, item buttons, then the selected body. */
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide>.wg-groups{order:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide>#wg-item-selectors{order:1}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide>.wg-content{order:2}
+:where(html:not([data-ww-layout="guide-color"])) #guide .section-head{color:var(--paper)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .section-head h2{color:var(--paper)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .section-head .head-desc{color:var(--muted)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-selector button{background:var(--paper);border-color:var(--wg-line)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-selector button[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Selection changes colors only: no font, border, or intrinsic-width change. */
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-groups button,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-groups button[aria-selected],:where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-selector button,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-selector button[aria-selected],:where(html:not([data-ww-layout="guide-color"])) #guide .wg-local-tabs button,:where(html:not([data-ww-layout="guide-color"])) #guide .wg-local-tabs button[aria-selected]{font-weight:600;border-width:1px}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-selector{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:3px;scrollbar-width:thin}
+:where(html:not([data-ww-layout="guide-color"])) #guide .wg-item-selector button{flex:0 0 184px;width:184px;min-height:48px;white-space:nowrap;text-align:center}
+
+/* Keep each play tip inside its own ruled column. */
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-pieces.wg-short-pieces{gap:20px;align-items:stretch}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-short-pieces>.wg-fragment{box-sizing:border-box;min-width:0;max-width:100%;padding:20px 16px 16px;border-inline-start:1px solid var(--brass)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-short-pieces>.wg-fragment :is(h4,p,.wg-command-pair,.wg-command-token){min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-short-pieces>.wg-fragment p{margin-inline:0;white-space:normal;word-break:normal}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-short-pieces>.wg-fragment .wg-command-pair{grid-template-columns:minmax(0,1fr)}
+
+/* Equal-width recommendation cells follow the source's 1–23 reading order. */
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide ol.wg-play-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:12px;columns:auto;margin:0;padding:0;list-style:none;counter-reset:wg-play}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide ol.wg-play-list>li{display:grid;grid-template-columns:2.25em minmax(0,1fr);align-items:start;gap:12px;min-width:0;margin:0;padding:14px;box-sizing:border-box;border:1px solid var(--brass);background:var(--paper);color:var(--ink);counter-increment:wg-play;white-space:normal;word-break:normal;overflow-wrap:anywhere}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide ol.wg-play-list>li::before{content:counter(wg-play);align-self:stretch;min-width:0;padding-right:10px;border-right:1px solid var(--brass);color:var(--ink);font:inherit;text-align:center}
+@media (max-width:650px) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide ol.wg-play-list{grid-template-columns:minmax(0,1fr)}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-short-pieces>.wg-fragment{padding:18px 14px 14px}
+}
+
+/* Model cards and operation tables have distinct, readable surfaces. */
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-card{display:flex;flex-direction:column;min-width:0;padding:16px;border:1px solid var(--brass);border-top:3px solid var(--brass);background:var(--ink);color:var(--paper)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-card>header{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--brass)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-card :is(h4,h5,p){color:var(--paper)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-card p{font-weight:400}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-card .wg-model-setting{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--brass)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-card .wg-model-setting>strong{color:var(--status-red,var(--red));font-weight:400}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-card :is(.wg-model-feature,.wg-model-caution){min-width:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-card .wg-model-caution{padding-left:10px;border-left:2px solid var(--status-red,var(--red))}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-card h5{margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--brass)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-support-table{width:100%;table-layout:fixed;border-collapse:collapse;border:1px solid var(--brass);background:var(--paper);color:var(--ink)}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-support-table :is(th,td){padding:12px 14px;border:1px solid var(--brass);text-align:left;vertical-align:top;overflow-wrap:anywhere;word-break:normal}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-support-table th{width:112px;background:var(--paper);color:var(--ink);font-family:var(--font-label);font-weight:400}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-support-table :is(td,.wg-support-value,.wg-support-statement,p){font-family:var(--font-body);font-size:var(--ww-body-size,13px);font-weight:400;line-height:1.65}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-support-table :is(.wg-support-value,.wg-support-statement){margin:0}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-support-table p{margin:8px 0 0;white-space:pre-wrap}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-support-table .wg-model-highlight{padding:0;color:inherit;font-weight:400;text-decoration:none}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-support-table .wg-note{padding-left:0}
+@media (max-width:850px) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-grid{grid-template-columns:minmax(0,1fr)}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-support-table th{width:84px}
+  :where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-model-support-table :is(th,td){padding:10px}
+}
+:where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-pieces.wg-short-pieces{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:650px) {
+  :where(html:not([data-ww-layout="guide-color"])) #guide .ww-guide .wg-pieces.wg-short-pieces{grid-template-columns:minmax(0,1fr)}
+}
+

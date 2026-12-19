@@ -1,0 +1,21 @@
+# GitHub Pages receives reviewed text files only.
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.avif
+*.ico
+*.bmp
+*.svg
+*.woff
+*.woff2
+*.ttf
+*.otf
+*.wav
+*.mp3
+*.ogg
+*.mp4
+*.webm
+*.zip
+*.7z

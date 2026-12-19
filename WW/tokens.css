@@ -1,0 +1,73 @@
+:root {
+  --tar: #0d0b09;
+  --ink: #161310;
+  --ink-panel: #181411;
+  --ink-cab: #221c17;
+  --paper: #f1ddbd;
+  --paper-deep: #e5cfa8;
+  --paper-card: #f6e7ce;
+  --paper-line: rgba(22, 19, 16, 0.2);
+  --muted: #b8aa93;
+  --brass: #b7873d;
+  --brass-line: rgba(183, 135, 61, 0.42);
+  --cyan: #66e3d9;
+  --accent-on-light: #23615d;
+  --accent-wyatt-on-light: var(--accent-on-light);
+  --accent-wade-on-light: #923124;
+  --brass-on-light: #755019;
+  --status-red: #ff4b4b;
+  --stamp-red: #a63628;
+  --font-body: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+  --font-display: "Oswald", Impact, "Arial Narrow", sans-serif;
+  --font-kr-title: "WWTitle", "Pretendard Variable", sans-serif;
+  --body-size: 13px;
+  --red: var(--stamp-red);
+  --line: var(--brass-line);
+  --panel-gutters: clamp(24px, calc(24px + (100vw - 600px) * .17), 96px);
+  --panel-max: min(1080px, calc(100vw - var(--panel-gutters)));
+  --ww-page-width: var(--panel-max);
+  --ww-page-inset: 32px;
+  --ww-section-gap: 32px;
+  --ww-subsection-gap: 24px;
+  --ww-heading-gap: 16px;
+  --ww-paragraph-gap: 12px;
+  --ww-label-gap: 12px;
+  --ww-label-column: 96px;
+  --ww-reading-body-size: 13px;
+  --paper-bright: #f6e7ce;
+  --paper-mid: #f1ddbd;
+  --paper-aged: #e5cfa8;
+  --chamfer-sm: 4px;
+  --chamfer-md: 8px;
+  --chamfer-cta: 12px;
+  --bevel-raise: inset 0 1px 0 var(--brass-line);
+  --bevel-drop: inset 0 -1px 0 var(--brass-line);
+  --ease-out-expo: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Reading type follows each entry point’s existing layout. */
+@scope (html[data-ww-layout="full"]) {
+:where(:scope):root{--ww-body-size:14px;--ww-body-leading:1.75}
+}
+
+@media (min-width: 1040px) {
+@scope (html:is([data-ww-layout="full"],[data-ww-layout="classic"])) {
+:where(:scope):root{--ww-body-size:16px;--ww-body-leading:1.8;--ww-label-column:120px}
+}
+}
+
+:root:where(:not([data-ww-layout="full"])){--ww-body-size:13px;--ww-body-leading:1.7}
+
+@media (max-width:900px) {
+  :root{--ww-page-inset:24px}
+}
+
+@media (max-width:600px) {
+  :root{--ww-page-inset:20px;--ww-label-column:80px;--ww-label-gap:10px}
+  :root:where(:not([data-ww-layout="full"])){--ww-body-size:12.5px}
+}
+
+@media (min-width:721px) {
+  :root{--ww-reading-body-size:14px}
+}

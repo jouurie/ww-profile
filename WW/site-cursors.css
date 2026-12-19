@@ -1,0 +1,7 @@
+/* Keep native cursor semantics without standalone image assets. */
+@media (hover:hover) and (pointer:fine){
+ html,body,main,.panel{cursor:auto}
+ :is(a,button,summary,[role="button"],[role="tab"],input[type="range"],.ww-viewable-image):not(:disabled){cursor:pointer}
+ :is(a,button,summary,[role="button"],[role="tab"],.ww-viewable-image):not(:disabled) *{cursor:inherit}
+ button:disabled,[aria-disabled="true"]{cursor:default}
+}

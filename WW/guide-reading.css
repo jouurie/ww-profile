@@ -1,0 +1,274 @@
+/* Compact supporting rows without changing labels or recommendation copy. */
+#guide .wg-support-unit{padding:8px 0}
+#guide :is(.wg-support-value,.wg-support-statement){line-height:1.55}
+#guide .wg-support-unit .wg-note{margin:4px 0 0;line-height:1.55}
+#guide .wg-model-support{gap:20px}
+#guide .wg-model-support-section{padding-top:16px}
+#guide .wg-model-support-section>h4{margin-bottom:8px}
+
+/* Guide navigation is a wrapping button grid, never a horizontal rail. */
+#guide .ww-guide .wg-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;height:auto;max-width:100%;padding:0 0 6px}
+#guide .ww-guide .wg-groups button{width:100%;min-width:0;min-height:48px;height:auto;flex:none;padding:10px 8px;gap:6px;white-space:normal;line-height:1.5;border-bottom-width:1px}
+#guide .ww-guide .wg-item-selector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible;height:auto;min-height:0;max-width:100%;padding:0;margin-bottom:24px}
+#guide .ww-guide .wg-item-selector button{width:100%;min-width:0;min-height:48px;height:auto;flex:none;padding:10px 8px;white-space:normal;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+#guide .ww-hscroll-controls{display:none}
+@media (max-width:600px) {
+  #guide .ww-guide .wg-groups,#guide .ww-guide .wg-item-selector{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #guide .ww-guide .wg-groups button{font-size:13px}
+  #guide .ww-guide .wg-item-selector button{font-size:14px}
+  #guide .ww-guide .wg-directory-heading{font-size:14px}
+  #guide .ww-guide :is(.wg-section,.wg-fragment,.wg-item-setting,.wg-model-section,.wg-command-group,.wg-status-card)>h4,
+  #guide .ww-guide .wg-model-card h4{font-size:17px}
+  #guide .ww-guide :is(.wg-neutral-platform h4,.wg-pieces h5){font-size:16.5px}
+  #guide .ww-guide .wg-directory .wg-item-selector button,
+  #guide .ww-guide .wg-local-tabs button{font-size:12px}
+  #guide .ww-guide .wg-code,#guide .ww-guide .wg-status-field-table{font-size:12.5px}
+  #guide .ww-guide .wg-copy-block-head>span,#guide .ww-guide .wg-platform-label{font-size:12px}
+}
+
+/* Supporting explanations remain subordinate after shared readability rules. */
+#guide .ww-guide{--ww-body-size:13px;--ww-note-size:11px}
+#guide .ww-guide .wg-note,#guide .ww-guide .wg-note p,#guide .ww-guide .wg-support-notes p,#guide .ww-guide .wg-settings-table-unit>p,#guide .ww-guide .wg-model-support-section>p,#guide .ww-guide .wg-pieces>p{font-size:var(--ww-note-size);font-weight:400;line-height:1.65;margin-top:5px}
+#guide .ww-guide .wg-support-notes{margin-top:6px;padding-top:6px;padding-bottom:6px}
+#guide .ww-guide .wg-note{padding-left:1em}
+#guide .ww-guide .wg-note :is(a,strong,span){font-size:inherit;line-height:inherit}
+body #guide .ww-guide .wg-entry-head>h3{font-size:22px;line-height:1.35;border-left:3px solid #b7873d}
+body #guide .ww-guide .wg-pieces :is(.wg-section,.wg-fragment,.wg-unit)>p:not(.wg-note){font-family:var(--font-body);font-size:var(--ww-reading-body-size);font-weight:500;letter-spacing:normal;line-height:1.7}
+body #guide .ww-guide .wg-pieces :is(.wg-section,.wg-fragment,.wg-unit)>p:not(.wg-note)+p:not(.wg-note){margin-top:6px}
+body #guide .ww-guide .wg-pieces :is(.wg-section,.wg-fragment,.wg-prompt-block,.wg-model-support-section,.wg-model-section,.wg-command-group)>h4::before,
+body #guide .ww-guide .wg-command-heading>h4::before,
+body #guide .ww-guide .wg-status-card>h4::before{content:counter(ww-subsection,decimal-leading-zero);counter-increment:ww-subsection;display:block;flex:0 0 2ch;min-width:2ch;width:2ch;height:auto;padding:0;white-space:nowrap;overflow:visible;background:linear-gradient(#b7873d,#b7873d) no-repeat left top/18px 2px;color:var(--stamp-red);font:600 14px/1.5 Paperozi,sans-serif;font-variant-numeric:tabular-nums}
+@media (max-width:720px) {
+  body #guide .ww-guide .wg-entry-head>h3{font-size:20px}
+}
+body #guide .ww-guide .wg-entry-head h3{border-left:3px solid #b7873d}
+body #guide #ww-guide-module .wg-content .wg-entry-head>h3{border-left:0;padding:0 0 8px}
+body #guide #ww-guide-module #wg-content.wg-content :is(.wg-progress-table td,.wg-play-list>li){font-family:var(--font-body);font-size:var(--ww-reading-body-size);font-weight:500;letter-spacing:normal;line-height:1.7}
+
+/* Guide 5/6 reuse guide 1's existing fragment grouping and title level. */
+body #guide #ww-guide-module #wg-content.wg-content{--ww-guide-fragment-padding:16px;--ww-guide-fragment-gap:20px}
+body #guide #ww-guide-module #wg-content.wg-content #guide-5 .wg-settings-table-unit>.wg-model-support-section,
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 .wg-model-card{box-sizing:border-box;min-width:0;padding:0 var(--ww-guide-fragment-padding) var(--ww-guide-fragment-padding);margin:0;border:0;border-inline-start:1px solid var(--brass);background:transparent}
+body #guide #ww-guide-module #wg-content.wg-content #guide-5 .wg-settings-table-unit{margin-bottom:var(--ww-guide-fragment-gap)}
+body #guide #ww-guide-module #wg-content.wg-content #guide-5 .wg-settings-table-grid{column-gap:var(--ww-guide-fragment-gap)}
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 .wg-model-grid{gap:var(--ww-guide-fragment-gap)}
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 .wg-model-card>header{margin:0;padding:0;border:0}
+body #guide #ww-guide-module #wg-content.wg-content #guide-5 .wg-settings-table-unit>.wg-model-support-section>h4,
+body #guide #ww-guide-module #wg-content.wg-content #guide-5 .wg-settings-table-unit>.wg-model-support-section>.wg-table-disclosure>summary,
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 .wg-model-card>header>h4{display:flex;align-items:baseline;gap:10px;min-height:0;margin:0 0 10px;padding:0;border:0;background:none;color:var(--paper);font:600 16px/1.5 Paperozi,sans-serif;text-align:left}
+
+/* Peer sections use the same heading rule and rhythm in both platform views. */
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 .wg-model-support{gap:0}
+body #guide #ww-guide-module #wg-content.wg-content #guide-5 .wg-settings-table-grid{margin-top:12px}
+body #guide #ww-guide-module #wg-content.wg-content #guide-5 .wg-setting-path~.wg-setting-path{margin-top:var(--ww-section-gap)}
+
+/* Columns retain each fragment's padding and gap at the tallest column's end.
+   Trim only that shared trailing space; the next peer owns the section gap. */
+body #guide #ww-guide-module #wg-content.wg-content #guide-5 .wg-settings-table-grid:has(+.wg-setting-path){margin-bottom:calc(0px - var(--ww-guide-fragment-padding) - var(--ww-guide-fragment-gap))}
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 .wg-model-grid{margin-bottom:calc(0px - var(--ww-guide-fragment-padding))}
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 .wg-model-support-section+.wg-model-section,
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 .wg-model-section+.wg-model-support-section,
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 .wg-model-section+.wg-model-defaults.wg-support-notes{margin-top:var(--ww-section-gap)}
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 :is(.wg-model-support-section,.wg-model-section,.wg-model-defaults.wg-support-notes){border-top:0;padding-top:0}
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 .wg-model-grid{margin-top:0}
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 :is(.wg-model-support-section>h4,.wg-model-support-section>.wg-table-disclosure>summary,.wg-model-section>h4,.wg-model-section>.wg-table-disclosure>summary,.wg-model-defaults.wg-support-notes>h4){box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:40px;margin:0 0 12px;padding:8px 12px;border:0;border-bottom:1px solid color-mix(in srgb,var(--brass) 45%,transparent);background:transparent;color:var(--brass);font:600 16px/24px Paperozi,sans-serif;text-align:left}
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 .wg-model-defaults.wg-support-notes{padding:0;border:0;background:transparent}
+body #guide #ww-guide-module #wg-content.wg-content #guide-6 .wg-model-defaults.wg-support-notes>p{margin:0;padding:7px 10px;border:0;border-bottom:1px solid color-mix(in srgb,var(--brass) 28%,transparent);color:var(--paper);font:400 14px/1.6 var(--font-body)}
+@media (max-width:600px) {
+  body #guide #ww-guide-module .wg-content :is(p,li,th,td,.wg-value,.wg-code):not(.wg-note){font-size:12.5px}
+}
+
+/* Reading hierarchy for the full guide. */
+/* Shared reading hierarchy: section anchor, numbered subject, then ordinary prose. */
+:where(html[data-ww-layout="full"]) main #guide .ww-guide{--ww-body-size:14px}
+
+/* A vertical accent belongs to each section title, never to its description. */
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-entry-head h3{font:700 22px/1.35 var(--font-label)}
+
+/* Counters restart within each card/profile or selected guide content group. */
+:where(html[data-ww-layout="full"]) #guide .wg-pieces,:where(html[data-ww-layout="full"]) #guide .wg-status-guide{counter-reset:ww-subsection}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-pieces :is(.wg-section,.wg-fragment,.wg-prompt-block,.wg-model-support-section,.wg-model-section,.wg-command-group)>h4,:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-command-heading>h4,:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-status-card>h4{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;padding:0;border:0;background:none;font:600 16px/1.5 Paperozi,sans-serif}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-pieces :is(.wg-section,.wg-fragment,.wg-prompt-block,.wg-model-support-section,.wg-model-section,.wg-command-group)>h4::before,:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-command-heading>h4::before,:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-status-card>h4::before{counter-increment:ww-subsection;content:counter(ww-subsection,decimal-leading-zero);flex:none;min-width:2ch;color:var(--stamp-red);font:600 14px/1.5 Paperozi,sans-serif;font-variant-numeric:tabular-nums}
+
+/* Single selected subjects use one small mark rather than a false sequence. */
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-setting-box>h4{display:flex;align-items:baseline;gap:10px;font:600 16px/1.5 Paperozi,sans-serif;margin-bottom:8px}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-setting-box>h4::before{content:'\2022';flex:none;color:var(--stamp-red);font:600 14px/1.5 Paperozi,sans-serif}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-status-card>h4::before{color:var(--status-red)}
+
+/* Deeper notes, model names and controls retain their own non-numbered roles. */
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-pieces h5{font:600 15px/1.5 Paperozi,sans-serif;margin-bottom:8px}
+:where(html[data-ww-layout="full"]) #guide .ww-guide :is(.wg-note p,.wg-support-notes p,.wg-model-defaults p){font-size:12px;line-height:1.65}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-model-card>header>h4{font:600 16px/1.5 Paperozi,sans-serif}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-pieces :is(.wg-section,.wg-fragment){border-top:0;padding-top:0}
+@media (max-width:600px) {
+  :where(html[data-ww-layout="full"]) #guide .ww-guide .wg-entry-head h3{font-size:20px}
+}
+
+/* Guide branches outside .wg-pieces use the same established role sizes. */
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-command-group>h4,:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-status-guide .wg-status-card h4,:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-neutral-platform h4{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;padding:0;font:600 16px/1.5 Paperozi,sans-serif}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-command-group>h4::before{counter-increment:ww-subsection;content:counter(ww-subsection,decimal-leading-zero);flex:none;min-width:2ch;color:var(--stamp-red);font:600 14px/1.5 Paperozi,sans-serif;font-variant-numeric:tabular-nums}
+:where(html[data-ww-layout="full"]) #guide .wg-item{counter-reset:ww-subsection}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-model-card h5,:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-status-guide .wg-status-card h5,:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-model-defaults>h4{font:600 15px/1.5 Paperozi,sans-serif;margin-bottom:8px}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-status-field-table :is(th,td){font-size:14px;line-height:1.75}
+
+/* Equal section-title geometry also holds when all screens are read in sequence. */
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-entry-head h3{border-left:2px solid var(--brass)}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-entry-head,:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-entry-head:has(+.wg-status-preview){margin-bottom:0}
+
+/* Guide entries are internal reading titles, separated with a single rule. */
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-entry-head h3{padding:0 0 8px;margin:0 0 16px;border:0;border-bottom:1px solid var(--brass);background:none;color:var(--ink)}
+
+/* The optional preview control must not enlarge the fourth command heading. */
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-command-heading{align-items:center;gap:8px;margin:0 0 8px}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-command-heading>h4{margin:0}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-command-heading [data-pinball-preview]{height:24px;min-height:24px;max-height:24px;padding-inline:6px}
+
+/* Platform controls share one content start, including the unselected state. */
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-entry-head:has(.wg-category-platforms:not([hidden])){margin-bottom:24px}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-status-preview>.wg-local-tabs{margin-bottom:24px}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-neutral-platform{padding:0;font:400 14px/1.75 var(--font-body)}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-neutral-platform h4{margin:0 0 8px;font:600 16px/1.5 Paperozi,sans-serif}
+:where(html[data-ww-layout="full"]) #guide .ww-guide .wg-neutral-platform p{margin:0;font:400 14px/1.75 var(--font-body)}
+
+/* Guide table hierarchy: shared title bands, complete frames and two-line rows. */
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module :is(h4,summary)::before{content:none;counter-increment:none}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-table-title{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:12px;position:relative;min-height:52px;margin:0;padding:13px 16px;border:1px solid var(--brass);background:var(--paper-deep);color:var(--ink);font:500 16px/1.6 var(--font-label);text-align:center;word-break:keep-all}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module :is(.wg-model-support-table,.wg-progress-table) tr{height:82px}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module :is(.wg-model-support-table,.wg-progress-table,.wg-status-field-table) :is(th,td){vertical-align:middle}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-status-field-table tbody tr{min-height:82px;align-items:center}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-model-label-line{display:block;white-space:nowrap}
+@media (max-width:650px) {
+  :where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-table-disclosure>.wg-table-title{padding-inline:56px}
+}
+
+/* Play-mode choices are explanations above the settings tables, not table headings. */
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-setting-cards{counter-reset:wg-play-setting}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-setting-cards>:is(.wg-section,.wg-fragment){border-top:1px solid var(--brass);padding-top:16px}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-setting-cards>:is(.wg-section,.wg-fragment)>h4::before{counter-increment:wg-play-setting;content:counter(wg-play-setting,decimal-leading-zero);flex:none;min-width:2ch;color:var(--stamp-red);font:600 14px/1.5 Paperozi,sans-serif;font-variant-numeric:tabular-nums}
+
+/* A title band joins a table; prose keeps its own reading gap. */
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-table-title+:not(table):not(.wg-status-field-table){margin-top:12px}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-model-support-table+:is(p,.wg-support-notes),:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-settings-table-unit>p{margin-top:12px}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-reference-link{white-space:nowrap;color:var(--stamp-red);font:inherit;text-decoration:underline;text-underline-offset:4px}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module :is(.wg-control-panel,.wg-content){background:var(--ink);color:var(--paper)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-entry-head>h3{background:transparent;color:var(--paper);border-color:var(--brass)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content :is(.wg-local-platform>[data-wg-local-page],.wg-setting-cards>.wg-section,.wg-setting-cards>.wg-fragment,.wg-setting-box,.wg-status-card,.wg-model-card,.wg-support-notes){background:transparent;color:var(--paper);border-color:transparent}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content :is(h4,h5,.wg-inline-label,.wg-support-label){color:var(--brass)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content :is(p,li,.wg-value,.wg-support-value,.wg-support-statement,.wg-command-description,.wg-setting-path,.wg-model-defaults){color:var(--paper)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content :is(.wg-table-title,.wg-model-support-section>h4,.wg-table-disclosure>summary,.wg-setting-cards>.wg-section>h4,.wg-setting-cards>.wg-fragment>h4){background:transparent;color:var(--brass);border-color:transparent}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-table-title{border-color:transparent}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content :is(.wg-model-support-table,.wg-status-field-table){background:transparent;color:var(--paper);border-color:transparent}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content :is(.wg-model-support-table,.wg-status-field-table) :is(th,td){background:transparent;border-color:transparent;border-bottom-color:var(--brass)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content :is(.wg-model-support-table,.wg-status-field-table) th{color:var(--brass)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content :is(.wg-model-support-table,.wg-status-field-table) td{color:var(--paper)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-choice{background:transparent;color:var(--paper);border-color:transparent}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-choice{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--brass) 30%,transparent) 60%,color-mix(in srgb,var(--brass) 30%,transparent) 94%,transparent 94%);background-clip:content-box;color:var(--paper);border-color:transparent}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-highlight,:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-support-table .wg-model-highlight{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--brass) 30%,transparent) 60%,color-mix(in srgb,var(--brass) 30%,transparent) 94%,transparent 94%);color:var(--paper)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-choice .wg-model-highlight{background:transparent;color:inherit}
+
+/* Reading styles stop at functional copy surfaces. */
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-copy-block-body :is(p,li,pre,code,span){color:var(--ink)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-separator{color:var(--brass)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content :is(.wg-local-tabs button,.wg-category-platforms button){background:transparent;color:var(--paper);border-color:var(--brass)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content :is(.wg-local-tabs button,.wg-category-platforms button)[aria-selected=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-choices{display:block;text-align:left;line-height:1.8}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-choice{box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-separator{display:inline;margin:0 5px;padding:0;font-size:13px;line-height:inherit;white-space:normal}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-support-table tr{height:auto}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-support-table :is(th,td){vertical-align:top;text-align:left;line-height:1.7}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-extra{display:block;line-height:1.7;text-align:left}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-extra mark{display:inline;padding:0;background:transparent;color:inherit}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-support-notes{text-align:left}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-support-notes p{margin:0;font-size:12px;line-height:1.6}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-table-title{padding-inline:10px}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-setting-cards>:is(.wg-section,.wg-fragment)>h4 {
+  display:flex;align-items:baseline;justify-content:flex-start;gap:10px;min-height:0;margin:0 0 12px;padding:0 0 8px;border:0;border-bottom:1px solid var(--brass);background:transparent;color:var(--brass);font:600 16px/1.5 Paperozi,sans-serif;text-align:left;
+}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-support-table{border-collapse:collapse;border:0;background:transparent}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-support-table :is(th,td){border:0;border-bottom:1px solid var(--brass);background:transparent;padding:12px 10px;vertical-align:top;line-height:1.7}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-support-table th+td{border-left:1px solid var(--brass);padding-left:12px}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-support-table th{color:var(--brass)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-support-table tr{height:auto;min-height:0}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-support-table th{width:56px}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-support-table :is(th,td){padding:12px 10px}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-support-table th+td{padding-left:12px}
+
+/* Every table title is the attached full-width header, never a floating label. */
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-table-title,:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-support-section>h4,:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-support-section>.wg-table-disclosure>summary,:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-table-title,:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-table-title {
+  display:flex;align-items:center;justify-content:flex-start;min-height:44px;margin:0;padding:10px 54px 10px 12px;border:0;border-top:2px solid var(--brass);border-bottom:1px solid var(--brass);background:var(--tar);color:var(--brass);font:600 16px/1.5 Paperozi,sans-serif;text-align:left;
+}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-table-disclosure[open]>.wg-table-title{margin-bottom:0}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-support-section>.wg-table-disclosure[open]>summary{margin-bottom:0}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-table-title+*{margin-top:0}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-choice{display:inline;margin:0;padding:0;border:0;line-height:inherit}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-extra{margin-top:6px}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation .wg-support-notes{margin-top:8px;padding:0;border:0;background:transparent}
+
+/* Output tab and common settings are peer section headings. */
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-setting-path,:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-model-support-section>h4,:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-table-disclosure>summary,:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-table-title {
+  box-sizing:border-box;display:flex;align-items:center;justify-content:flex-start;gap:8px;min-height:46px;margin:0;padding:10px 54px 10px 12px;border:0;border-top:2px solid var(--brass);border-bottom:1px solid var(--brass);background:var(--tar);color:var(--brass);font:600 16px/1.5 Paperozi,sans-serif;text-align:left;
+}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-setting-path li{color:inherit;font:inherit}
+
+/* The numbered play options belong inside the output-tab section. */
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-pieces:has(>.wg-setting-path){row-gap:0}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-setting-cards{padding:12px 12px 0;margin:0 0 24px;gap:20px}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-setting-cards>:is(.wg-section,.wg-fragment){padding:0;border:0;background:transparent}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-setting-cards p{margin-bottom:8px;line-height:1.75}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-setting-cards p:last-child{margin-bottom:0}
+
+/* Peer headings override the site's separate summary font rule explicitly. */
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content :is(.wg-table-title,.wg-model-support-section>h4,.wg-model-support-section>.wg-table-disclosure>summary),:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-setting-path,:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-setting-path li {
+  font-family:Paperozi,sans-serif;font-size:16px;font-weight:600;line-height:24px;
+}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-setting-path,:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-model-support-section>h4,:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-model-support-section>.wg-table-disclosure>summary,:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-table-disclosure>summary,:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-table-title,:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-operation>.wg-table-disclosure>summary {
+  border:0;border-bottom:1px solid color-mix(in srgb,var(--brass) 45%,transparent);background:transparent;min-height:44px;padding-top:10px;padding-bottom:10px;
+}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module #guide-5 .wg-setting-cards>:is(.wg-section,.wg-fragment)>h4{padding-bottom:0}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-support-table :is(th,td){border-bottom-color:color-mix(in srgb,var(--brass) 25%,transparent)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-support-table th+td{border-left-color:color-mix(in srgb,var(--brass) 25%,transparent)}
+:where(html[data-ww-layout="full"]) #guide #ww-guide-module .wg-content .wg-model-card :is(header,h5,.wg-model-setting){border-color:transparent}
+
+:where(html[data-ww-layout="full"]) #main > #guide {
+  --section-max:min(1100px,calc(100vw - var(--panel-gutters)));
+}
+:where(html[data-ww-layout="full"]) body:not(.ww-landing) #main > #guide.ww-guide-ready {
+  width:100%; max-width:var(--section-max); padding:32px 0 40px; background:transparent; color:var(--paper);
+}
+@media (max-width:600px){
+  :where(html[data-ww-layout="full"]) body:not(.ww-landing) #main > #guide.ww-guide-ready {
+    padding:24px 0 32px;
+  }
+}
+:where(html[data-ww-layout="full"]) #guide .ww-section-head {
+  --guide-stamp-size:clamp(46px,10vw,64px);
+  min-height:var(--guide-stamp-size); padding-right:calc(var(--guide-stamp-size) + 16px);
+  padding-bottom:14px; border-bottom:3px solid var(--brass);
+}
+:where(html[data-ww-layout="full"]) #guide .ww-section-head::after {
+  content:"DOC\A 379"; white-space:pre;
+  position:absolute; top:4px; right:4px; box-sizing:border-box;
+  width:var(--guide-stamp-size); height:var(--guide-stamp-size);
+  display:grid; place-items:center; text-align:center;
+  border:2px solid var(--stamp-red); color:var(--stamp-red);
+  font:700 12px/1.15 var(--font-mono); transform:rotate(-7deg);
+}
+:where(html[data-ww-layout="full"]) #guide #wg-control-panel.wg-control-panel {
+  background:var(--ink-panel); color:var(--paper); border:1px solid var(--brass-line);
+  padding:clamp(18px,2.4vw,32px);
+}
+:where(html[data-ww-layout="full"]) #guide #wg-control-panel #wg-content.wg-content {
+  background:transparent;
+}
+:where(html[data-ww-layout="full"]) #guide #wg-control-panel #wg-content .wg-status-card {
+  background:var(--ink-cab); color:var(--paper);
+}
+:where(html[data-ww-layout="full"]) #guide #wg-control-panel #wg-content :is(.wg-reference-link,.wg-resource-link) {
+  color:var(--status-red);
+}
+:where(html[data-ww-layout="full"]) #guide #wg-control-panel #wg-content .wg-copy-block :is(.wg-reference-link,.wg-resource-link) {
+  color:var(--stamp-red);
+}
+:where(html[data-ww-layout="full"]) #guide #wg-control-panel #wg-content .wg-copy-block-head > h4 {
+  color:var(--ink);
+}
