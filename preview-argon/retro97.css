@@ -22,6 +22,8 @@
   --paper: #f4ece0;
   --paper-2: #e9dfd0;
   --carbon: #ece3d4;
+  --ww-scrollbar-thumb: #c4c4c6;
+  --ww-scrollbar-track: #242426;
   --line: rgba(244,236,224,.16);
   --line-strong: rgba(244,236,224,.32);
   --wyatt: #36ece0;
@@ -61,6 +63,21 @@
   --r-nav-slide-time: 380ms;
   --panel-gutters: calc(2 * var(--r-gutter));
   --panel-max: var(--r-frame);
+}
+
+/* One achromatic scrollbar treatment for the root and the visible inner rails. */
+html, html *,
+#guide :is(.wg-item-selector, .wg-groups),
+#brothers .ww-brothers-tabs,
+.wwtruck .wwtruck-thumbnail-strip, body #truck .wwtruck-thumbnail-strip,
+.ww-npc .ww-npc-film,
+.ww-opening-preview, .ww-opening-preview-body {
+  scrollbar-color: var(--ww-scrollbar-thumb) var(--ww-scrollbar-track);
+}
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--ww-scrollbar-track); }
+::-webkit-scrollbar-thumb {
+  background: var(--ww-scrollbar-thumb);
+  border-color: var(--ww-scrollbar-track);
 }
 
 body { isolation: isolate; }
@@ -2073,7 +2090,7 @@ body #guide #ww-guide-module #wg-control-panel #wg-content.wg-content .wg-item .
 
   #guide #wg-content :is(.wg-status-input .wg-copy-block-body, .wg-status-field-table tbody) {
     scrollbar-width: thin;
-    scrollbar-color: var(--ink) var(--paper-2);
+    scrollbar-color: var(--ww-scrollbar-thumb) var(--ww-scrollbar-track);
     scrollbar-gutter: stable;
     touch-action: pan-y pinch-zoom;
   }

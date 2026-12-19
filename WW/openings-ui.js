@@ -105,7 +105,7 @@
     if (card.dataset.plot === 'plot_auto_intro') {
       var frame = element('iframe', 'ww-opening-component');
       frame.title = '자유 도입부 안내 미리보기';
-      frame.src = '../WW/intro-preview/elyn.html?v=20261024-font-preview1';
+      frame.src = '../WW/intro-preview/elyn.html?v=20261219-scrollbar';
       frame.setAttribute('scrolling', 'no');
       previewBody.replaceChildren(frame);
     } else previewBody.replaceChildren(renderPreview(source));
