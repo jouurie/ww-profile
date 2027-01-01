@@ -1,0 +1,281 @@
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
+/* Keep the play key centered between the source and volume zones. */
+#radio .deck-controls-bar.radio-controls-inline {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--line);
+}
+#radio #radio-fallback-link.deck-source-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-inline-start: 3px solid var(--wade);
+  background: var(--ink-2);
+  color: var(--paper);
+  font: 700 11px/1.2 var(--font-body);
+  white-space: nowrap;
+  text-decoration: none;
+}
+#radio #radio-fallback-link.deck-source-link:is(:hover, :focus-visible) {
+  background: var(--paper);
+  color: var(--ink);
+}
+#radio .radio-controls-inline .transport-btns {
+  display: inline-flex;
+  justify-self: center;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+#radio .radio-controls-inline .t-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  box-sizing: border-box;
+  padding: 0;
+  gap: 0;
+  line-height: 1;
+}
+#radio .radio-controls-inline .t-btn > svg {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+}
+#radio .radio-controls-inline .t-btn:disabled { opacity: .453; cursor: var(--ww-cur,default); }
+#radio .radio-controls-inline :is(.t-btn, .deck-source-link, .radio-mute):focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+#radio .radio-controls-inline :is(#radio-shuffle, #radio-repeat) {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--muted);
+}
+#radio .radio-controls-inline :is(#radio-shuffle, #radio-repeat):not(:disabled):is(:hover, :active, :focus-visible) {
+  border-color: var(--line-strong);
+  color: var(--paper);
+}
+#radio .radio-controls-inline :is(#radio-shuffle, #radio-repeat)[aria-pressed="true"] {
+  color: var(--wyatt);
+}
+#radio .radio-controls-inline :is(#radio-shuffle, #radio-repeat)[aria-pressed="true"]::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 2px;
+  width: 4px;
+  height: 4px;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: var(--wyatt);
+  box-shadow: 0 0 6px var(--wyatt);
+}
+#radio .radio-controls-inline :is(#radio-prev, #radio-next) {
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  background: var(--ink-2);
+  color: var(--paper);
+  box-shadow: inset 0 1px 0 rgba(244,236,224,.101);
+}
+#radio .radio-controls-inline :is(#radio-prev, #radio-next):not(:disabled):is(:hover, :active, :focus-visible) {
+  background: var(--paper);
+  color: var(--ink);
+}
+#radio .radio-controls-inline #radio-play {
+  --r-play-size: 48px;
+  flex-basis: var(--r-play-size);
+  width: var(--r-play-size);
+  min-width: var(--r-play-size);
+  height: var(--r-play-size);
+  min-height: var(--r-play-size);
+  border: 1px solid var(--wade-action);
+  border-radius: 50%;
+  background: var(--wade-action);
+  color: var(--paper);
+  box-shadow: 0 0 0 3px var(--ink), 0 0 0 4px var(--line-strong);
+}
+#radio .radio-controls-inline #radio-play:not(:disabled):is(:hover, :active, :focus-visible) {
+  background: var(--stamp);
+}
+#radio .radio-controls-inline #radio-play[aria-pressed="true"] {
+  box-shadow: 0 0 0 3px var(--ink), 0 0 0 4px var(--wade), 0 0 12px rgba(242,53,42,.552);
+}
+#radio .radio-controls-inline #radio-play > svg { width: 24px; height: 24px; }
+#radio .radio-controls-inline .volume-module {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  max-width: 175px;
+  height: 44px;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+#radio .radio-controls-inline .vol-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+}
+#radio .radio-controls-inline .vol-label svg { display: block; width: 20px; height: 20px; }
+#radio .radio-controls-inline .vol-bars { display: none; }
+#radio .radio-controls-inline .vol-slider {
+  flex: 1 1 80px;
+  min-width: 12px;
+  min-height: 40px;
+  width: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  accent-color: var(--wyatt);
+}
+#radio .radio-controls-inline .vol-num {
+  flex: 0 0 4ch;
+  width: 4ch;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+@media (max-width: 650px) {
+  #radio .deck-controls-bar.radio-controls-inline {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 10px 12px;
+  }
+  #radio .radio-controls-inline .transport-btns { grid-column: 1 / -1; grid-row: 1; }
+  #radio .radio-controls-inline #radio-play { --r-play-size: 46px; }
+  #radio #radio-fallback-link.deck-source-link { grid-column: 1; grid-row: 2; padding: 0 10px; }
+  #radio .radio-controls-inline .volume-module {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: none;
+    height: 40px;
+  }
+}
+
+/* Let existing grids shrink to the viewport instead of their longest title. */
+#radio .cassette-track-grid{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0}
+#radio .radio-deck-piece,#radio .radio-side-stack,#radio .deck-vfd-screen,#radio .cassette-window,#radio .search-piece,#radio .radio-memo-piece{min-width:0;box-sizing:border-box}
+#radio .deck-top-strip,#radio .vfd-meta,#radio .vfd-title-wrap,#radio .cassette-label-strip,#radio .search-input-row{min-width:0}
+#radio .deck-top-strip .deck-model{min-width:0}
+#radio .deck-status-badge{flex-shrink:0}
+#radio .search-input-row input{min-width:0;width:0;max-width:100%}
+#radio .search-input-row button{flex-shrink:0}
+#radio .track-card{min-width:0;max-width:100%;box-sizing:border-box}
+#radio .track-card .tc-info{flex:1 1 0;min-width:0;max-width:100%}
+#radio .track-card .tc-title,#radio .track-card .tc-artist{min-width:0;max-width:100%}
+#radio .track-card .tc-num,#radio .track-card .tc-badge{flex-shrink:0}
+@media (max-width:720px) {
+  #radio .cassette-track-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* Reserve the same slots before loading, during playback and on an error. */
+#radio .deck-status-badge{flex:0 0 22ch;width:22ch;min-width:22ch;box-sizing:border-box;white-space:nowrap;text-align:center}
+#radio .deck-top-strip .deck-model{flex:1 1 0}
+#radio #radio-status-msg{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#radio .vfd-title-wrap{overflow:hidden}
+#radio .vfd-title-wrap>#radio-current-title{display:block;box-sizing:border-box;inline-size:100%;block-size:1.5em;line-height:1.5;margin:6px 0 0}
+#radio .deck-seek-row{min-width:0;padding:6px 0 4px;border-block-start:1px solid var(--line);gap:10px}
+#radio .deck-seek-row .time-stamp{flex:0 0 6ch;width:6ch;min-width:6ch;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.7}
+#radio #radio-duration{text-align:right}
+#radio #radio-seek{min-width:0;width:0}
+#radio .tc-badge{display:inline-block;box-sizing:content-box;width:8ch;min-width:8ch;text-align:center;white-space:nowrap}
+#radio .radio-controls-inline .radio-mute{border:0;background:transparent;color:inherit;box-shadow:none;padding:0;box-sizing:border-box;cursor:var(--ww-cur-act,pointer)}
+#radio .radio-mute .radio-mute-slash{display:none}
+#radio .radio-mute[aria-pressed=true] .radio-mute-slash{display:block}
+
+/* Keep full song names on one line; duplicate only when measured text overflows. */
+#radio :is(#radio-current-title,.tc-title){font-weight:500;text-overflow:clip;white-space:nowrap;line-height:1.5}
+#radio #radio-current-title{font-size:17px}
+#radio .tc-title{font-size:13px}
+#radio .radio-title-runner{display:block;min-width:0;max-width:100%;overflow:hidden}
+#radio .radio-title-track{display:inline-flex;align-items:baseline;gap:24px;width:max-content;max-width:none;white-space:nowrap;vertical-align:top}
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+#radio .radio-title-track>span{display:block;flex:none;white-space:nowrap}
+#radio .radio-title-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#radio .radio-title-track > .radio-title-copy{display:none}
+#radio :is(.radio-title-host,.radio-title-runner).has-overflow .radio-title-track > .radio-title-copy{display:block}
+#radio .radio-title-runner.has-overflow .radio-title-track{will-change:transform}
+#radio .radio-title-runner:focus-visible .radio-title-track,
+#radio .track-card:focus-visible .radio-title-track,
+#radio .radio-title-runner.is-offscreen .radio-title-track,
+#radio.radio-titles-paused .radio-title-track{animation-play-state:paused}
+@keyframes ww-radio-title-flow{to{transform:translateX(var(--radio-title-distance,0px))}}
+#radio .deck-top-strip .deck-model{white-space:nowrap;overflow-wrap:normal;font-size:10px;letter-spacing:.03em}
+#radio .vfd-meta{gap:8px;white-space:nowrap;font-size:11px;letter-spacing:0}
+@media (max-width:650px) {
+  #radio .radio-deck-piece{padding:16px;gap:12px}
+  #radio .deck-top-strip{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;font-size:9px;line-height:1.4;letter-spacing:.06em}
+  #radio .deck-top-strip .deck-model{grid-column:1;grid-row:1;font-size:9px}
+  #radio .deck-status-badge{grid-column:1;grid-row:2;justify-self:end;flex-basis:auto;width:18ch;min-width:18ch;font-size:9px;letter-spacing:.06em}
+  #radio .deck-vfd-screen{padding:16px}
+  #radio #radio-current-title{font-size:16px}
+  #radio .radio-controls-inline .vol-num{font-size:9px;flex-basis:3.5ch;width:3.5ch}
+  #radio .radio-controls-inline .vol-slider{min-width:12px}
+  #radio .track-card{gap:8px;padding:10px}
+  #radio .tc-num{min-width:20px;font-size:11px}
+  #radio .tc-badge{font-size:9px;width:8ch;min-width:8ch;padding-inline:4px}
+  #radio .memo-item p{font-size:13px;line-height:1.7}
+}
+
+/* Compact track cards without changing their type or control states. */
+body #radio .cassette-track-grid{grid-auto-rows:58px;align-content:start;gap:5px}
+#radio .cassette-track-grid .track-card{min-height:44px;padding-block:5px}
+#radio .cassette-track-grid .tc-title .radio-title-track>span:first-child{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media (max-width:650px) {
+  #radio .search-input-row input[type=search]::-webkit-search-cancel-button{display:none}
+  body #radio .cassette-track-grid{grid-auto-rows:minmax(58px,auto)}
+  #radio .cassette-track-grid .tc-title .radio-title-track{display:block;width:auto;white-space:normal}
+  #radio .cassette-track-grid .tc-title .radio-title-track>span:first-child{display:block;white-space:normal;overflow-wrap:anywhere;-webkit-line-clamp:unset;overflow:visible}
+}
+body #radio .memo-item p{font-family:var(--font-body);font-size:var(--ww-reading-body-size);font-weight:500;letter-spacing:normal;line-height:1.7;margin:0}
+body #radio .memo-item{gap:6px}
+body #radio .memo-item>.sq-sub::before{content:counter(ww-subsection,decimal-leading-zero);counter-increment:ww-subsection;display:block;flex:0 0 2ch;min-width:2ch;width:2ch;height:auto;padding:0;white-space:nowrap;overflow:visible;background:linear-gradient(#b7873d,#b7873d) no-repeat left top/18px 2px;color:var(--stamp-red);font:600 14px/1.5 Paperozi,sans-serif;font-variant-numeric:tabular-nums}
+
+/* Keep the chapter heading and player outside the track-list frame. */
+body main:not(.wr)>#radio>#track-list{box-sizing:border-box;padding:24px;border:1px solid var(--brass);border-radius:6px;background:var(--ink)}
+@media (max-width:720px) {
+  body main:not(.wr)>#radio>#track-list{padding:16px}
+}
+
+/* Keep breathing room between the last playlist box and the footer. */
+body main>#radio.panel{padding-bottom:32px}
+@media (max-width:720px) {
+  body main>#radio.panel{padding-bottom:24px}
+}
+@media (min-width:1040px) {
+  :where(html:is([data-ww-layout="full"],[data-ww-layout="classic"])) #radio .memo-item p{font-size:15px}
+}
+
+/* 고침: 플레이리스트의 흐르는 곡명이 화면 밖으로 새어 가로 스크롤이 생기던 것(휴대폰 폭 390px 에서 466px). */
+:where(html:is([data-ww-layout="full"],[data-ww-layout="classic"])) main>#radio{overflow-x:clip}
+:where(html:is([data-ww-layout="full"],[data-ww-layout="classic"])) #radio .tc-info{min-width:0;overflow:hidden}
+:where(html:is([data-ww-layout="full"],[data-ww-layout="classic"])) #radio .tc-title{display:block;overflow:hidden;text-overflow:ellipsis}

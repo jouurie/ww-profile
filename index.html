@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- 캐릭터, 글, 페이지 구성 © rie.nz. 무단 사용 금지
+     © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+     이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="copyright" content="© rie.nz. 이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다." data-notice><meta name="dcterms.rights" content="© rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice." data-notice><script type="application/ld+json" data-notice>{"@context":"https://schema.org","@type":"WebPage","copyrightHolder":{"@type":"Organization","name":"rie.nz"},"copyrightNotice":"© rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice. 이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다."}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0d0b09">
+<link rel="icon" type="image/svg+xml" href="WW/favicon.svg?v=2cbc0f55">
+<title>Wyatt &amp; Wade Rhodes</title>
+<style>html{background:#0d0b09;color:#f1ddbd;font-family:sans-serif}a{color:inherit}</style>
+<script>
+/* 언어별 주소로 보내는 입구. 직접 고른 언어가 먼저고, 없으면 시간대나 브라우저 언어가 일본일 때만 jp로 보낸다. */
+(() => {
+  const query = new URLSearchParams(location.search);
+  let lang = query.get('lang');
+  query.delete('lang');
+  if (lang !== 'ko' && lang !== 'ja') {
+    try { lang = localStorage.getItem('ww-lang'); } catch {}
+  }
+  if (lang !== 'ko' && lang !== 'ja') {
+    let zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch {}
+    lang = zone === 'Asia/Tokyo' || zone === 'Japan' || /^ja\b/i.test(navigator.language || '') ? 'ja' : 'ko';
+  }
+  const folder = lang === 'ja' ? 'jp/' : 'kr/', rest = query.toString();
+  const page = new URL(folder + (location.protocol === 'file:' ? 'index.html' : ''), new URL('./', location.href));
+  page.search = rest;
+  page.hash = location.hash;
+  location.replace(page.href);
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=./kr/index.html"></noscript>
+</head>
+<body><noscript><a href="./kr/index.html">KR</a> <a href="./jp/index.html">JP</a></noscript></body>
+</html>

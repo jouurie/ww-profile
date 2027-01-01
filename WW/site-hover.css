@@ -1,0 +1,108 @@
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
+/* Component feedback follows the status panel: fixed geometry, local emphasis.
+   Key swing and the landing start/dim interaction have their own owners. */
+/* Focus feedback also works on touch keyboards and keeps selected colors intact. */
+@media (hover: hover)  and (pointer:fine){
+  :is(.ww-site-header,.ww-landing,main>.panel)
+    :is(a[href],button,summary,[role="button"],[role="tab"],input[type="range"],input[type="search"]):not(:disabled,[aria-disabled="true"],.key-tag,.key-tag *,.ww-start,.ww-start *):hover {
+    filter: brightness(1.12);
+  }
+  :is(.ww-site-header,.ww-landing,main>.panel)
+    a[href]:not(.key-tag,.key-tag *,.ww-start,.ww-start *):hover {
+    text-decoration: none;
+  }
+  /* Images respond inside their fixed link or button; no hit target is moved. */
+  :is(.ww-site-header,.ww-landing,main>.panel)
+    :is(a[href],button):not(.key-tag,.ww-start *):hover img {
+    filter: brightness(1.1);
+  }
+  /* Information remains information: no pointer cursor or motion on paper. */
+  main>.panel :is(.brother-dossier,.profile-sheet,.paper-piece,.bento-piece,.ww-npc-spread,.ww-opening-card,.wg-model-card,.wg-status-card,.wg-support-unit,.wwtruck-caption):hover {
+    filter: brightness(1.08);
+  }
+  main>.panel :is(.wg-command-row,.wg-model-setting,.wg-progress-lines p,.memo-item,.story-slip):hover {
+    filter: brightness(1.15);
+  }
+}@media (hover:none),(pointer:coarse),(pointer:none){:is(.ww-site-header,.ww-landing,main>.panel)
+    :is(a[href],button,summary,[role="button"],[role="tab"],input[type="range"],input[type="search"]):not(:disabled,[aria-disabled="true"],.key-tag,.key-tag *,.ww-start,.ww-start *):active {
+    filter: brightness(1.12);
+  }:is(.ww-site-header,.ww-landing,main>.panel)
+    a[href]:not(.key-tag,.key-tag *,.ww-start,.ww-start *):active {
+    text-decoration: none;
+  }:is(.ww-site-header,.ww-landing,main>.panel)
+    :is(a[href],button):not(.key-tag,.ww-start *):active img {
+    filter: brightness(1.1);
+  }main>.panel :is(.brother-dossier,.profile-sheet,.paper-piece,.bento-piece,.ww-npc-spread,.ww-opening-card,.wg-model-card,.wg-status-card,.wg-support-unit,.wwtruck-caption):active {
+    filter: brightness(1.08);
+  }main>.panel :is(.wg-command-row,.wg-model-setting,.wg-progress-lines p,.memo-item,.story-slip):active {
+    filter: brightness(1.15);
+  }}
+/* Captions and sub-headings step aside like a plate on its rail. */
+main>.panel :is(.ww-places-heading>p,.head-desc,.kv-heading,.ww-broadsheet-dateline,.poster-sub-row,.ww-npc-english) { transition:translate .158s ease,color .158s ease; }
+main>.panel .ww-broadsheet-dateline { display:inline-block; }
+main>.panel .poster-sub-row { position:relative; z-index:1; }
+.r-crawl-chip,.r-deck-scope,.deck-seek-row { transition:filter .158s ease; }
+@media (hover:hover) and (pointer:fine) {
+  main>.panel :is(.ww-places-heading>p,.head-desc,.kv-heading,.ww-broadsheet-dateline,.poster-sub-row,.ww-npc-english):hover { translate:8px 0; color:var(--stamp); }
+  :is(.r-crawl-chip,.r-deck-scope,.deck-seek-row):hover { filter:brightness(1.35); }
+}
+main>.panel :is(.ww-places-heading>p,.head-desc,.kv-heading,.ww-broadsheet-dateline,.poster-sub-row,.ww-npc-english):active { translate:8px 3px; }
+/* Reading lines: the line under the pointer is marked in its own section colour. No box moves.
+   The guide keeps the same marking in guide-hierarchy.css. */
+main>.panel :is(.ww-place-gallery figcaption>p,.prose .kv-line,.ww-npc-overlay-copy>p,.ww-home-telemetry>div) {
+  --ww-line:var(--stamp);
+  transition:background-color .158s ease,box-shadow .158s ease;
+}
+main>.panel:is(#home,#npc) :is(.ww-npc-overlay-copy>p,.ww-home-telemetry>div) { --ww-line:var(--wyatt); }
+@media (hover:hover) and (pointer:fine) {
+  main>.panel :is(.ww-place-gallery figcaption>p,.prose .kv-line,.ww-npc-overlay-copy>p,.ww-home-telemetry>div):hover {
+    background-color:color-mix(in srgb,var(--ww-line) 14%,transparent);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--ww-line) 14%,transparent);
+  }
+}
+main>.panel :is(.ww-place-gallery figcaption>p,.prose .kv-line,.ww-npc-overlay-copy>p,.ww-home-telemetry>div):active {
+  background-color:color-mix(in srgb,var(--ww-line) 24%,transparent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--ww-line) 24%,transparent);
+}
+:is(.ww-site-header,.ww-landing,main>.panel)
+  :is(a[href],button,summary,[role="button"],[role="tab"],input[type="range"],input[type="search"]):not(:disabled,[aria-disabled="true"],.key-tag,.key-tag *,.ww-start,.ww-start *):focus-visible {
+  outline: 2px solid var(--ww-rail-focus, currentColor);
+  outline-offset: 3px;
+}
+:is(.ww-site-header,.ww-landing,main>.panel)
+  :is(a[href],button):not(.key-tag,.ww-start *):focus-visible img {
+  filter: brightness(1.15);
+}
+/* Existing controls keep their geometry; tag feedback below respects reduced motion. */
+
+@media(hover:hover) and (pointer:fine){
+  main>.panel :is(a,button,summary):hover:not(:focus-visible){outline:none;box-shadow:none}
+  main>.panel details:has(>summary:hover){box-shadow:none}
+}@media (hover:none),(pointer:coarse),(pointer:none){main>.panel :is(a,button,summary):active:not(:focus-visible){outline:none;box-shadow:none}main>.panel details:has(>summary:active){box-shadow:none}}
+
+/* Site-styled hints replace browser title bubbles. */
+.ww-tooltip-host{position:relative}
+.ww-html-tooltip{position:absolute;left:50%;top:calc(100% + 8px);z-index:90;width:max-content;max-width:min(240px,calc(100vw - 32px));padding:7px 10px;border:1px solid var(--brass);background:var(--ink);color:var(--paper);font:400 13px/1.5 var(--font-body);text-align:center;white-space:normal;word-break:keep-all;opacity:0;visibility:hidden;transform:translateX(-50%);pointer-events:none;transition:opacity .147s ease}
+.ww-tooltip-host:is(:focus-visible)>.ww-html-tooltip{opacity:1;visibility:visible}@media (hover:hover) and (pointer:fine){.ww-tooltip-host:is(:hover)>.ww-html-tooltip{opacity:1;visibility:visible}}@media (hover:none),(pointer:coarse),(pointer:none){.ww-tooltip-host:is(:active)>.ww-html-tooltip{opacity:1;visibility:visible}}
+@media(hover:hover) and (pointer:fine){main img{transition:filter .197s ease}main img:hover,main :is(.ww-opening-card,.ww-npc-polaroid,.wwtruck-visual,.key-tag):hover img{filter:brightness(1.18)}}@media (hover:none),(pointer:coarse),(pointer:none){main img:active,main :is(.ww-opening-card,.ww-npc-polaroid,.wwtruck-visual,.key-tag):active img{filter:brightness(1.18)}}
+#intro .key-tag:focus-visible>img{filter:brightness(1.18)}
+
+.ww-html-tooltip{position:fixed;top:0;left:50%}
+
+body>.ww-html-tooltip.is-visible{opacity:1;visibility:visible}
+
+/* Each small information tag responds independently without inventing a click action. */
+main :is(.ww-profile-traits>li,.kw-chip,#npc [aria-label="외형"]>*){transition:filter .158s ease}
+@media(hover:hover) and (pointer:fine){main :is(.ww-profile-traits>li,.kw-chip,#npc [aria-label="외형"]>*):hover{filter:brightness(1.22)}}@media (hover:none),(pointer:coarse),(pointer:none){main :is(.ww-profile-traits>li,.kw-chip,#npc [aria-label="외형"]>*):active{filter:brightness(1.22)}}
+
+
+/* Feedback follows information roles; static section headings remain still. */
+:is(.guide-table,.status-calendar-table,.wg-model-support-table) :is(th,td) {transition:box-shadow .136s ease;}
+:is(.guide-table,.status-calendar-table,.wg-model-support-table) th:is(:active,[data-role-feedback]) {box-shadow:none;background-color:color-mix(in srgb,currentColor 12%,transparent);}
+:is(.guide-table,.status-calendar-table,.wg-model-support-table) td:is(:active,[data-role-feedback]) {box-shadow:none;background-color:color-mix(in srgb,currentColor 7%,transparent);}
+@media(hover:hover) and (pointer:fine){:is(.guide-table,.status-calendar-table,.wg-model-support-table) th:hover{box-shadow:none;background-color:color-mix(in srgb,currentColor 12%,transparent)}:is(.guide-table,.status-calendar-table,.wg-model-support-table) td:hover{box-shadow:none;background-color:color-mix(in srgb,currentColor 7%,transparent)}}
+:is(.guide-table,.status-calendar-table,.wg-model-support-table) :is(th,td) a {font:inherit;line-height:inherit;letter-spacing:inherit;vertical-align:baseline;text-underline-offset:.2em;}
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+:is(.guide-list,.guide-card,.guide-model-notes) a.guide-inline-link {font:inherit;line-height:inherit;letter-spacing:inherit;}
+[data-role-feedback="prose"] {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;text-decoration-color:var(--red,currentColor);}

@@ -1,0 +1,166 @@
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
+/* Add a visible swing at the ring without changing the destination. */
+#intro .key-tag,
+#intro .key-tag:is(:focus-visible) {
+  overflow: visible;
+  animation: none;
+}@media (hover:hover) and (pointer:fine){
+#intro .key-tag:is(:hover) {
+  overflow: visible;
+  animation: none;
+}}@media (hover:none),(pointer:coarse),(pointer:none){
+#intro .key-tag:is(:active) {
+  overflow: visible;
+  animation: none;
+}}
+#intro .key-tag > img {
+  transform-origin: 50% 8%;
+  transition: transform .248s ease;
+}
+#intro .key-tag:is(:focus-visible) > img {
+  animation: ww-key-swing 1.1s ease-in-out infinite;
+}@media (hover:hover) and (pointer:fine){#intro .key-tag:is(:hover) > img {
+  animation: ww-key-swing 1.1s ease-in-out infinite;
+}}@media (hover:none),(pointer:coarse),(pointer:none){#intro .key-tag:is(:active) > img {
+  animation: ww-key-swing 1.1s ease-in-out infinite;
+}}
+#intro .key-tag:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 7px;
+}
+#intro .key-tag .ww-key-action {
+  display: block;
+  position: static;
+  width: max-content;
+  max-width: none;
+  margin: 9px auto 0;
+  padding: 5px 7px;
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--brass);
+  font: 700 13px/1.45 var(--font-label,var(--font-body));
+  text-align: center;
+  white-space: nowrap;
+}
+@keyframes ww-key-swing {
+  0%, 100% { transform: rotate(-17.02deg); }
+  50% { transform: rotate(17.02deg); }
+}
+
+
+/* The hanging motel key keeps moving before hover, with a stronger hover swing. */
+#intro .key-tag > img{animation:ww-key-idle 2.8s ease-in-out infinite}
+@keyframes ww-key-idle{0%,100%{transform:rotate(-5.03deg)}50%{transform:rotate(5.03deg)}}
+
+
+/* One physical card surface on both the web buttons and native Nody summaries. */
+#intro .twin-polaroid.ww-intro-flip {
+  --card-accent:var(--brass); display:block; position:relative; width:100%; padding:0;
+  min-height:76px; border:0; background:transparent; box-shadow:none;
+  perspective:1000px; transform:none;
+  overflow:visible; isolation:auto; filter:none; transition:none; animation:none;
+}
+#intro .ww-intro-flip.wyatt { --card-accent:var(--cyan); }
+#intro .ww-intro-flip.wade { --card-accent:var(--status-red); }
+#intro .twin-polaroid.ww-intro-flip .tp-card-inner {
+  display:grid; width:100%; min-height:76px; padding:0; list-style:none; box-sizing:border-box;
+  transform-style:preserve-3d; transform:rotateY(0deg); transform-origin:50% 50%;
+  transition:transform 416ms cubic-bezier(.221,.682,.241,1);
+  filter:none; box-shadow:none;
+}
+#intro details.ww-intro-flip > summary::-webkit-details-marker { display:none; }
+#intro .ww-intro-flip:is([aria-pressed=true],[open]) .tp-card-inner { transform:rotateY(180deg); }
+#intro .twin-polaroid.ww-intro-flip .tp-card-inner > :is(.tp-card-front,.tp-card-back) {
+  position:relative; inset:auto; display:grid; grid-area:1/1; grid-template-columns:minmax(0,1fr);
+  align-content:center; justify-items:center; gap:0; width:100%; min-height:76px; padding:10px 8px;
+  box-sizing:border-box; border:1px solid var(--brass-line); border-top:3px solid var(--card-accent);
+  color:var(--paper); background:var(--tar); text-align:center;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden; visibility:visible;
+  transition:none; pointer-events:auto;
+}
+#intro .twin-polaroid.ww-intro-flip .tp-card-inner > .tp-card-front { transform:rotateY(0deg); }
+#intro .twin-polaroid.ww-intro-flip .tp-card-inner > .tp-card-back { transform:rotateY(180deg); }
+
+#intro .ww-intro-flip .tp-card-front > .tp-body { display:grid; justify-items:center; width:100%; gap:4px; }
+#intro .ww-intro-flip .tp-summary { display:grid; gap:3px; margin:0; }
+#intro .ww-intro-flip .tp-summary > span { white-space:normal; line-height:1.45; font-size:clamp(11px,1.1vw,13px); }
+#intro .ww-intro-flip .tp-summary > span:first-child { display:flex; justify-content:center; gap:10px; }
+#intro .ww-intro-flip .tp-name { display:block; margin:0; text-align:center; }
+#intro .ww-intro-flip .tp-name strong {
+  font-family:Anton,sans-serif; font-size:clamp(18px,2.3vw,25px); font-weight:400;
+  white-space:nowrap;
+}
+#intro .twin-polaroid-piece > .piece-head > .sq-label,
+#brothers .brother-dossier :is(.bd-name-en,.bd-spec-table > div > span) {
+  font-family:Anton,sans-serif; font-weight:400; letter-spacing:.07em; text-transform:uppercase;
+}
+#intro .ww-intro-flip .tp-card-quote { max-width:100%; font:500 12px/1.65 var(--font-body); text-align:center; word-break:keep-all; }
+#brothers .brother-dossier.wyatt .portrait.large > img {
+  transform:translate(-20%,-8px) scale(1.08); transform-origin:50% 0;
+}
+
+/* Name-only upper twin cards retain the original face and flip geometry. */
+#intro .twin-polaroid.ww-intro-flip{container-type:inline-size}
+#intro .ww-intro-flip .tp-name{width:100%;min-width:0}
+#intro .ww-intro-flip .tp-name strong{display:block;font-size:min(20px,10.5cqi);line-height:1.15;letter-spacing:.055em}
+#intro .ww-intro-flip .tp-card-front>.tp-body{min-height:0;align-content:center}
+#intro .twin-polaroid.ww-intro-flip .tp-card-inner>:is(.tp-card-front,.tp-card-back){transition:border-color 197ms ease-out,filter 118ms ease-out}
+@media(hover:hover) and (pointer:fine){#intro .twin-polaroid.ww-intro-flip:hover .tp-card-inner>:is(.tp-card-front,.tp-card-back){border-color:var(--card-accent)}}@media (hover:none),(pointer:coarse),(pointer:none){#intro .twin-polaroid.ww-intro-flip:active .tp-card-inner>:is(.tp-card-front,.tp-card-back){border-color:var(--card-accent)}}
+#intro .twin-polaroid.ww-intro-flip:active .tp-card-inner>:is(.tp-card-front,.tp-card-back){filter:brightness(1.08)}
+
+
+#intro .ww-intro-flip .tp-card-back{container-type:inline-size}
+#intro .ww-intro-flip .tp-card-quote{font-size:min(12px,7.5cqi)}
+#intro .ww-intro-flip .tp-card-quote>span{display:block;white-space:nowrap}
+
+#intro .twin-polaroid-piece>.twin-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:480px;margin-inline:auto}
+
+/* Header and flip lanes share the same dark stage edge. */
+body #intro .intro-bottom-bento > .twin-polaroid-piece {
+  padding:0; border:1px solid var(--brass-line); background:var(--tar);
+}
+body #intro .twin-polaroid-piece > .piece-head {
+  align-items:center; min-height:40px; margin:0; padding:4px clamp(16px, 3vw, 24px);
+  background:var(--ink-panel); border-bottom:1px solid var(--brass-line);
+}
+body #intro .twin-polaroid-piece > .piece-head > .sq-label {
+  padding-inline:0; border:0;
+}
+body #intro .twin-polaroid-piece > .twin-mini-grid {
+  width:100%; margin:0;
+}
+body #intro .twin-polaroid.ww-intro-flip .tp-card-inner > :is(.tp-card-front,.tp-card-back) {
+  border-top:1px solid var(--card-accent);
+  background:linear-gradient(90deg,var(--tar),transparent 38% 70%,var(--tar)),
+    linear-gradient(to top,var(--tar),var(--ink-panel));
+}
+@media (min-width:721px) {
+  body #intro .twin-mini-grid > .twin-polaroid.ww-intro-flip,
+  body #intro .twin-polaroid.ww-intro-flip .tp-card-inner,
+  body #intro .twin-polaroid.ww-intro-flip .tp-card-inner > :is(.tp-card-front,.tp-card-back) {
+    min-height:112px;
+  }
+  body #intro .twin-polaroid.ww-intro-flip .tp-card-inner > :is(.tp-card-front,.tp-card-back) {
+    padding:9px clamp(16px,2.2vw,28px);
+  }
+  body #intro .ww-intro-flip .tp-name strong { font-size:clamp(24px,3vw,38px); }
+}
+body #intro .twin-polaroid.ww-intro-flip > .tp-card-front {
+  display: grid; align-content: center; width: 100%; min-height: 100%;
+  padding: 9px clamp(16px,2.2vw,28px); box-sizing: border-box;
+}
+body #intro .twin-polaroid.ww-intro-flip > .tp-card-back[aria-hidden="true"] {
+  display: none;
+}
+@media(max-width:720px){
+#intro .twin-polaroid-piece>.twin-mini-grid{gap:8px}
+#intro .twin-polaroid.ww-intro-flip,#intro .twin-polaroid.ww-intro-flip .tp-card-inner,#intro .twin-polaroid.ww-intro-flip .tp-card-inner>:is(.tp-card-front,.tp-card-back){min-height:72px}
+#intro .twin-polaroid.ww-intro-flip .tp-card-inner>:is(.tp-card-front,.tp-card-back){padding:8px 5px}
+body #intro .twin-polaroid.ww-intro-flip > .tp-card-front { padding: 8px 10px; }
+#intro .ww-intro-flip .tp-name strong{font-size:min(14px,10.5cqi)}
+#intro .ww-intro-flip .tp-card-quote{font-size:min(11px,7.5cqi)}
+}
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+
+@media(max-width:900px){#main #intro .key-tag{top:24px;left:3%;width:21%;height:auto;transform:none;display:flex;flex-direction:column;align-items:center;gap:0}#main #intro .key-tag>img{width:38%;height:auto;max-width:none}#main #intro .key-tag .ww-key-action{position:relative;inset:auto;top:1px;transform:rotate(5deg);display:flex;align-items:center;justify-content:center;margin:0;font-size:11px;line-height:16px;padding:2.5px 4px 1.5px;white-space:nowrap}}@media(max-width:379px){#main #intro .key-tag,#top #intro .key-tag{flex-direction:row;gap:4px;left:5%;width:42%;justify-content:flex-start}#main #intro .key-tag>img,#top #intro .key-tag>img{width:21%}}

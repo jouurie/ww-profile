@@ -1,0 +1,150 @@
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
+/* WW live motion: hover, press and entrance feedback for every page.
+   Stays on whatever the OS animation setting says (user decision 2026-12-25).
+   Uses the individual translate/rotate/scale properties so existing transforms keep working. */
+:root { --ww-spring: cubic-bezier(.304, 1.504, .501, 1); --ww-heavy: cubic-bezier(.162, 1.083, .304, 1); }
+
+/* One soft headlight pass when the page changes. */
+.ww-live-beam {
+  position: fixed;
+  inset: -20% auto -20% 0;
+  z-index: 40;
+  width: 46vw;
+  background: linear-gradient(90deg, transparent, rgb(255 226 170 / .053) 25%, rgb(255 232 188 / .203) 50%, rgb(255 226 170 / .053) 75%, transparent);
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Press: everything that acts sinks 3px in place. The box never changes size. */
+:is(.ww-site-header, main > .panel, body > footer) :is(button, summary, a[href], [role="button"], label.ww-npc-catalog-thumb):not(.key-tag, .ww-atlas-pin, .ww-hscroll-arrow, .ww-rail-arrow, .tp-card-inner) {
+  transition: translate .276s var(--ww-heavy), rotate .276s var(--ww-heavy), background-color .158s, border-color .158s, color .158s, filter .158s, background-size .296s cubic-bezier(.201, .702, .204, 1);
+}
+:is(.ww-site-header, main > .panel, body > footer) :is(button, summary, a[href], [role="button"], label.ww-npc-catalog-thumb):not(:disabled, .key-tag, .ww-atlas-pin, .ww-hscroll-arrow, .ww-rail-arrow):active {
+  translate: 0 3px;
+  transition-duration: .06s;
+}
+
+/* Hover fill in the page's own colours: deep red across dark pieces, ink across paper ones. */
+:is(.ww-brothers-tabs > button, .ww-road-tabs > button, .wwtruck-category, .wg-item-selector > button, .wg-local-tabs > button, .ww-home-cabbar > a, .obj-tile, .track-card, .platform-link) {
+  background-image: var(--ww-fill, linear-gradient(90deg, rgb(196 40 32 / .622), rgb(196 40 32 / .301))) !important;
+  background-repeat: no-repeat !important;
+  background-position: 0 0 !important;
+  background-size: 0 100% !important;
+}
+#guide .wg-local-tabs > button { --ww-fill: linear-gradient(var(--ink), var(--ink)); }
+#intro .platform-link.elyn { --ww-fill: linear-gradient(90deg, rgb(15 14 15 / .504), rgb(15 14 15 / .183)); }
+@media (hover: hover) and (pointer: fine) {
+  body #guide #ww-guide-module #wg-control-panel #wg-content .wg-local-tabs button:hover { color: var(--paper); }
+  :is(.ww-brothers-tabs > button, .ww-road-tabs > button, .wwtruck-category, .wg-item-selector > button, .wg-local-tabs > button, .ww-home-cabbar > a, .obj-tile, .track-card, .platform-link):not([aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])):hover {
+    background-size: 100% 100% !important;
+  }
+}
+
+/* Header */
+.chapter-nav > a > * { transition: translate .296s var(--ww-spring); }
+.brand .brand-mark { transition: rotate .396s var(--ww-spring); }
+
+/* Intro: key, truck and name cards */
+#intro .intro-truck-stage .truck-photo-frame { overflow: clip; }
+#intro .truck-photo-frame > img { transition: scale .697s var(--ww-heavy); }
+@keyframes ww-live-idle-engine {
+  0%, 100% { translate: 0 0; }
+  25% { translate: .6px -1.4px; }
+  50% { translate: -.6px .8px; }
+  75% { translate: .4px 1.4px; }
+}
+@keyframes ww-key-label-idle { 0%, 100% { transform: rotate(-3.06deg); } 50% { transform: rotate(3.06deg); } }
+@keyframes ww-key-label-swing { 0%, 100% { transform: rotate(-7.02deg); } 50% { transform: rotate(7.02deg); } }
+
+body #intro .twin-polaroid.ww-intro-flip .tp-card-inner { transition: transform .678s cubic-bezier(.301, 1.402, .451, 1); }
+@keyframes ww-live-quote { from { opacity: 0; translate: -34px 0; } to { opacity: 1; translate: 0 0; } }
+#intro .ww-intro-flip[aria-pressed="true"] .tp-quote-line { animation: ww-live-quote .416s var(--ww-heavy) .237s both; }
+#intro .ww-intro-flip[aria-pressed="true"] .tp-quote-line + .tp-quote-line { animation-delay: .46s; }
+
+@media (min-width: 721px) { body #intro .ww-intro-flip .tp-card-quote { font-size: clamp(16px, 1.9vw, 24px); font-weight: 700; line-height: 1.5; } }
+
+/* Cards that lean toward the pointer */
+.mosaic-row-2, #opening-list, .ww-road-tilt-host { perspective: 1100px; }
+.ww-live-tilt { rotate: var(--ww-tx, 0) var(--ww-ty, 1) 0 var(--ww-ta, 0deg); transition: rotate .496s var(--ww-heavy), scale .496s var(--ww-heavy); }
+.ww-live-tilt.is-leaning { transition-duration: .098s; }
+
+/* Photos that look around inside their own frame */
+.ww-live-look { overflow: clip; }
+.ww-live-look > img:not(.ww-live-still) { transition: scale .546s var(--ww-heavy), translate .296s ease-out; }
+.ww-live-look.is-looking > img:not(.ww-live-still) { scale: 1.1; translate: var(--ww-lx, 0) var(--ww-ly, 0); }
+
+/* World pins: ::before is the dot itself, so the ping uses ::after. */
+@keyframes ww-live-ping { from { opacity: .752; scale: .7; } to { opacity: 0; scale: 2.6; } }
+.ww-atlas-pin::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 20px; height: 20px; margin: -10px; border: 2px solid var(--wade); border-radius: 50%; opacity: 0; pointer-events: none; }
+
+/* Closing word */
+.ww-page-closing-wordmark .ww-live-letter { display: inline-block; translate: 0 var(--ww-lift, 0px); transition: translate .416s var(--ww-spring), color .296s; }
+.ww-page-closing-wordmark { cursor: var(--ww-cur,default); }
+
+@media (hover: hover) and (pointer: fine) {
+  .chapter-nav > a:hover > .r-nav-label { translate: 0 -3px; }
+  .chapter-nav > a:hover > small { translate: 8px 0; }
+  .brand:hover .brand-mark { rotate: -5deg; }
+  #intro .truck-photo-frame:hover > img { scale: 1.05; animation: ww-live-idle-engine .16s linear infinite; }
+  #intro .ww-intro-flip:not([aria-pressed="true"]):hover .tp-card-inner { transform: rotateY(22.05deg); }
+  #intro .ww-intro-flip[aria-pressed="true"]:hover .tp-card-inner { transform: rotateY(196.01deg); }
+  main :is(.kw-chip, .ww-profile-traits > li, .ww-npc-trait):hover { rotate: -3deg; }
+  main :is(.kw-chip, .ww-profile-traits > li, .ww-npc-trait) { transition: rotate .276s var(--ww-spring), background-color .158s, color .158s; }
+  .ww-npc-thumb-frame, .wwtruck-thumbnail-strip button, .ww-place-selector { overflow: clip; }
+  :is(.ww-npc-thumb-frame, .wwtruck-thumbnail-strip button, .ww-place-selector) img { transition: scale .449s var(--ww-heavy), filter .197s; }
+  :is(.ww-npc-catalog-thumb, .wwtruck-thumbnail-strip button, .ww-place-selector):hover img { scale: 1.16; }
+  .ww-atlas-pin:hover::after { animation: ww-live-ping .8s ease-out infinite; }
+  .track-card .tc-num, .track-card .tc-title, .track-card .tc-badge, .obj-tile > * { transition: translate .296s var(--ww-heavy); }
+  .track-card:hover .tc-title { translate: 12px 0; }
+  #main #radio .track-card:not([aria-current="true"]):hover .tc-num { color: var(--paper); }
+  #guide #ww-guide-module .wg-item-selector button:not([aria-selected='true']):hover { color: var(--paper); }
+  .track-card:hover .tc-num { translate: 4px 0; }
+  .track-card:hover .tc-badge { translate: -6px 0; }
+  .obj-tile:hover > * { translate: 8px 0; }
+  .ww-cdl-footer > svg { transition: rotate .899s var(--ww-heavy); }
+  .brother-dossier:hover .ww-cdl-footer > svg { rotate: 200deg; }
+}
+.ww-atlas-pin[aria-pressed="true"]::after { animation: ww-live-ping 1.099s ease-out 2; }
+
+/* Incoming pieces never create a sideways scrollbar. */
+#main { overflow-x: clip; }
+
+/* Arrival truck: a frame that follows the picture's own cover crop, so every lamp stays on its painted spot. */
+#home .ww-home-hero > .ww-rig { grid-area: 1 / 1 / 2 / -1; position: absolute; inset: 0; z-index: -3; overflow: hidden; container-type: size; pointer-events: none; --ww-at-x: .5; --ww-at-y: .66; }
+.ww-rig-frame { --ww-rig-w: max(100cqw, 177.683cqh); position: absolute; width: var(--ww-rig-w); aspect-ratio: 1672 / 941; left: calc((100cqw - var(--ww-rig-w)) * var(--ww-at-x)); top: calc((100cqh - var(--ww-rig-w) / 1.77683) * var(--ww-at-y)); }
+.ww-rig-frame > i { position: absolute; display: block; opacity: 0; }
+.ww-rig-night { inset: 0; background: #070708; }
+.ww-rig-off { border-radius: 50%; background: radial-gradient(closest-side, rgb(26 13 9 / .943) 62%, transparent); }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+.ww-rig-off.is-head { border-radius: 6px; background: rgb(17 13 13 / .863); }
+.ww-rig-on { background: radial-gradient(closest-side, rgb(255 226 160 / .953), rgb(255 160 60 / .453) 28%, rgb(255 130 40 / .123) 62%, transparent); }
+.ww-rig-glare { background: radial-gradient(closest-side, rgb(255 244 214 / .953), rgb(255 214 140 / .333) 24%, rgb(255 190 100 / .063) 58%, transparent); }
+.ww-rig-beam { width: 48%; height: 60%; transform-origin: 100% 0; rotate: var(--ww-aim, 0deg); background: radial-gradient(circle at 100% 0, rgb(255 214 140 / .343), rgb(255 196 110 / .083) 34%, transparent 66%); -webkit-mask-image: conic-gradient(from 180deg at 100% 0, transparent 26deg, #000 44deg 54deg, transparent 72deg); mask-image: conic-gradient(from 180deg at 100% 0, transparent 26deg, #000 44deg 54deg, transparent 72deg); }
+.ww-rig-frame > .ww-rig-lit { --ww-pool: radial-gradient(27% 15% at 31% 80%, #000 20%, transparent), radial-gradient(17% 13% at 47% 68%, rgb(0 0 0 / .803) 20%, transparent), radial-gradient(5% 8% at 40.8% 56.9%, #000 20%, transparent), radial-gradient(5% 8% at 56.4% 56.4%, #000 20%, transparent); position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; opacity: 0; filter: brightness(1.42) hue-rotate(-9deg); -webkit-mask-image: var(--ww-pool); mask-image: var(--ww-pool); }
+.ww-rig.is-cold > .ww-rig-frame > .ww-rig-off { opacity: 1; }
+.ww-rig.is-cold > .ww-rig-frame > .ww-rig-night { opacity: .66; }
+.ww-rig-frame > :is(.ww-rig-glare, .ww-rig-beam, .ww-rig-lit) { transition: opacity .263s var(--ww-heavy), rotate .263s ease-out; }
+#home .ww-home-hero:is(:has(> .ww-rig.is-awake), :has(.ww-start-trigger:is(:hover, :focus-visible, [aria-expanded="true"]))) .ww-rig-frame > :is(.ww-rig-glare, .ww-rig-beam, .ww-rig-lit) { opacity: 1; }
+#home.r-home-entry:not([hidden]) .ww-rig { animation: var(--r-hero-image-entry, r-hinge 719ms var(--r-ease) both); }
+@media (max-width: 720px) { #home .ww-home-hero > .ww-rig { --ww-at-x: .61; --ww-at-y: .5; } .ww-rig-frame > .ww-rig-beam { display: none; } }
+/* The picture drifts up to 5px with the pointer; this overscan keeps its edge outside the frame. */
+@media (hover: hover) and (pointer: fine) { #home .ww-home-hero > :is(.hero-image, .ww-rig) { scale: 1.014; } }
+
+/* First arrival: the name struck across the window before it settles into the home title. */
+.ww-slam { position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; contain: strict; cursor: var(--ww-cur, default); touch-action: none; user-select: none; }
+.ww-slam-sheet { position: absolute; inset: 0; background: #070708; }
+.ww-slam-stage { position: absolute; inset: 0; transform-origin: 0 0; }
+.ww-slam-word { position: absolute; font-family: Anton, sans-serif; font-weight: 400; line-height: 1; white-space: pre; letter-spacing: 0; }
+.ww-slam-word > span { position: absolute; top: 0; }
+html.ww-slamming #home-title > .r-title-mask { opacity: 0; }
+html.ww-slamming:not(.ww-slam-lifting) body > :not(.ww-slam) { visibility: hidden; }
+/* Lamp layers are drawn once under the almost opaque sheet before they are needed. */
+html.ww-slam-lifting .ww-slam-sheet { opacity: .996; }
+html.ww-slam-lifting .ww-rig:not(.is-warmed) > .ww-rig-frame > * { opacity: 1; transition: none; }
+
+/* Letters parted for a moment while a name or a chapter number is stamped. */
+.ww-strike, .ww-strike-word, .ww-strike-word > span { font: inherit; color: inherit; letter-spacing: inherit; }
+.ww-strike-word { display: inline-block; white-space: nowrap; }
+.ww-strike-word > span { position: relative; display: inline-block; }
+.ww-strike.is-whole { display: block; }

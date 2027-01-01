@@ -1,0 +1,870 @@
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
+/* Same order as the Korean site. Paths also resolve under a pinned jsDelivr revision. */
+@import "tokens.css";
+@import "../preview-argon/style.css";
+@import "truck-ui.css";
+@import "npc-ui.css";
+@import "openings-ui.css";
+@import "guide.css";
+@import "horizontal-scroll.css";
+@import "nody-site-fonts.css";
+@import "intro-interactions.css";
+@import "site-header.css";
+@import "site-hover.css";
+@import "motion.css";
+@import "page-shell.css";
+@import "redesign-cockpit.css";
+@import "../preview-argon/retro97.css";
+@import "ww-tiers.css";
+@import "guide-hierarchy.css";
+@import "road-tabs.css";
+@import "motion-live.css";
+
+/* Shared full-layout rules whose document selector NODY replaces. */
+/* preview-argon/style.css */
+@scope (html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) {
+  body main .panel .prose .kv-stack { gap: var(--ww-paragraph-gap); }
+  body main .panel .prose .kv-stack > .kv-section { margin-top: calc(var(--ww-subsection-gap) - var(--ww-paragraph-gap)); }
+  body main .panel .prose .kv-stack > .kv-section:first-child { margin-top: 0px; }
+  body main .panel .prose .kv-heading { margin-bottom: var(--ww-heading-gap); }
+  #brothers .profile-section > .prose { padding-top: var(--ww-heading-gap); }
+  body main .panel .prose .kv-section-body { gap: var(--ww-paragraph-gap); }
+  body main #profile-0 .prose .kv-section-body { gap: var(--ww-paragraph-gap); }
+}
+@scope (html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) {
+  #world .ww-places { margin: 32px 0px; min-width: 0px; }
+  #world .ww-places-heading { margin: 0px 0px 16px; padding: 0px; border: 0px; }
+  #world .ww-places-heading p { margin: 0px; font: 500 var(--ww-body-size,13px)/1.7 var(--font-body); color: var(--ink); }
+  #world .ww-place-gallery { min-width: 0px; }
+  #world .ww-place-stage { display: block; margin: 0px; padding: 0px; }
+  #world .ww-place-stage figcaption { min-width: 0px; margin: 0px; padding: 16px 0px; color: var(--ink); }
+  #world .ww-place-stage h4 { margin: 0px 0px 8px; padding: 0px; border: 0px; font: 700 18px/1.5 var(--font-label); color: var(--ink); }
+  #world .ww-place-stage figcaption p { margin: 0px; font: 400 var(--ww-body-size,13px)/1.7 var(--font-body); color: var(--ink); }
+  #world .ww-place-selectors { display: grid; grid-template-columns: repeat(6, minmax(0px, 1fr)); gap: 12px; min-width: 0px; padding: 0px; }
+  #world .ww-place-selector { display: flex; flex-direction: column; align-items: stretch; gap: 0px; min-width: 0px; margin: 0px; padding: 4px; border: 1px solid var(--brass); border-radius: 0px; background: none; color: var(--ink); box-shadow: none; transform: none; text-align: center; font: 500 var(--ww-body-size,13px)/1.7 var(--font-body); transition: background-color 0.177s, color 0.177s, border-color 0.177s; }
+  #world .ww-place-selector img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; pointer-events: none; }
+  #world .ww-place-selector span { display: flex; align-items: center; justify-content: center; min-height: 36px; padding: 4px 0px; white-space: nowrap; }
+  #world .ww-place-selector:hover { background: var(--paper-deep); color: var(--ink); border-color: var(--brass); filter: none; box-shadow: none; transform: none; }
+  #world .ww-place-selector:active { background: var(--brass); color: var(--ink); border-color: var(--brass); filter: none; box-shadow: none; transform: none; }
+  #world .ww-place-selector:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+  @media (max-width: 720px) {
+    #world .ww-place-selectors { grid-template-columns: repeat(3, minmax(0px, 1fr)); gap: 12px; }
+  }
+}
+@scope (html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) {
+  main .panel .ww-section-head { padding: 0px 0px 0px 20px; border-top: 0px; border-right: 0px; border-bottom: 0px; border-image: none; border-left: 2px solid var(--brass); }
+  main .panel .ww-section-head .head-desc { margin-top: 8px; }
+  #truck .wwtruck-captions { padding: 12px; background: var(--ink-panel); }
+  #truck .wwtruck-detail { margin: 8px 0px 0px; padding: 0px; border: 0px; font: 400 var(--ww-body-size,13px)/1.7 var(--font-body); }
+  #truck :is(.wwtruck-spec, .wwtruck-detail) { line-height: 1.7; }
+  @media (max-width: 900px) {
+    #truck .wwtruck-gallery-stage { gap: 0px; }
+    #truck .wwtruck-captions { padding: 12px 16px; }
+  }
+  #world #world-mosaic .piece-title { margin: 0px 0px 10px; padding: 0px 0px 0px 12px; border-left: 2px solid var(--brass); font: 700 22px/1.35 var(--font-label); }
+  @media (max-width: 600px) {
+    #world #world-mosaic .piece-title { font-size: 20px; }
+  }
+  #world #world-mosaic .prose .kv-heading { margin: 0px 0px 8px; font: var(--ww-item); }
+  #brothers .profile-sheet .prose .kv-heading:not(:has(> .wyatt, > .wade)) { margin: 0px 0px 8px; font: var(--ww-item); }
+  #world #world-mosaic .prose .kv-heading::after,
+  #brothers .profile-sheet .prose .kv-heading::after { display: none; }
+  #world #world-mosaic .prose .kv-heading > .sq-sub { display: block; width: auto; min-height: 0px; margin: 0px; padding: 0px; border: 0px; background: none; box-shadow: none; color: var(--ink); font: inherit; text-align: left; }
+  main .panel :is(.kv-line, .intro-whole-body, .intro-whole-body p, .wwtruck-detail, .wwtruck-spec, .ww-opening-body, .ww-npc-details p, .head-desc, .wg-pieces p, .wg-value, .wg-support-value, .wg-support-statement, .wg-command-description, .wg-prompt-block, .wg-summary-prompt) { font-size: 14px; line-height: 1.75; }
+  main #intro .intro-whole-body,
+  main #intro .intro-whole-body p { font-size: 14px; line-height: 1.75; }
+  #world .ww-places-heading p,
+  #world .ww-place-stage figcaption p { font-size: 14px; line-height: 1.75; }
+  #radio .memo-item p { font-size: 14px; line-height: 1.75; }
+  #world #world-mosaic .piece-title,
+  #brothers .profile-section > .piece-title { font: 700 22px/1.35 var(--font-label); border-left: 2px solid var(--brass); }
+  #world #world-mosaic article > .prose,
+  #brothers .profile-section > .prose,
+  #radio .memo-lines { counter-reset: ww-subsection 0; }
+  #world #world-mosaic .prose .kv-heading,
+  #brothers .profile-sheet .prose .kv-heading:not(:has(> .wyatt, > .wade)) { display: flex; align-items: baseline; gap: 10px; margin: 0px 0px 8px; padding: 0px; border: 0px; background: none; font: var(--ww-item); }
+  #world #world-mosaic .prose .kv-heading::before,
+  #brothers .profile-section > .prose .kv-section:not(.kv-entity) > .kv-heading:not(:has(> .wyatt, > .wade))::before,
+  #radio .memo-item > .sq-sub::before { counter-increment: ww-subsection 1; content: counter(ww-subsection, decimal-leading-zero); flex: 0 0 auto; min-width: 2ch; color: var(--stamp-red); font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 600; font-stretch: normal; font-size: 14px; line-height: 1.5; font-family: Paperozi, sans-serif; }
+  #world .ww-place-stage h4 { display: flex; align-items: baseline; gap: 10px; font: 600 16px / 1.5 Paperozi, sans-serif; margin-bottom: 8px; }
+  #world .ww-place-stage h4::before { content: "•"; flex: 0 0 auto; color: var(--stamp-red); font: 600 14px / 1.5 Paperozi, sans-serif; }
+  #radio .memo-item { gap: 8px; border: 0px; padding-bottom: 12px; }
+  #radio .memo-item > .sq-sub { display: flex; align-items: baseline; gap: 10px; width: auto; margin: 0px; padding: 0px; border: 0px; background: none; color: var(--ink); font: 600 16px / 1.5 Paperozi, sans-serif; }
+  @media (max-width: 600px) {
+    #world #world-mosaic .piece-title,
+    #brothers .profile-section > .piece-title { font-size: 20px; }
+  }
+  #world #world-mosaic .guide-source-card,
+  #world .ww-places,
+  #brothers .profile-sheet { border: 1px solid var(--brass); box-sizing: border-box; }
+  #world #world-mosaic .guide-source-card { padding: 20px; }
+  #world .ww-places { padding: 0px; }
+  #world #world-mosaic .guide-source-card > .prose { padding: 0px; }
+  @media (max-width: 720px) {
+    #world #world-mosaic .guide-source-card { padding: 16px; }
+  }
+  #world .ww-places-heading p { padding: 0px 22px; }
+  #world .ww-place-gallery { padding: 0px 22px 20px; }
+  #world #world-mosaic .piece-title,
+  #brothers .profile-section > .piece-title { background: var(--ink); color: var(--paper); border-top: 0px; border-right: 0px; border-bottom: 0px; }
+  #world #world-mosaic .piece-title,
+  #brothers .profile-section > .piece-title { padding: 8px 12px; margin: 0px 0px 10px; border-left: 2px solid var(--brass); }
+  #brothers .profile-section > .prose { padding-top: 0px; }
+  #world .ww-road-atlas { border-color: transparent; }
+}
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+@scope (html:has(> :where(body) > :where(#top)[data-ww-layout="full"]) > body > #top) {
+  @media (min-width: 1040px) {
+    main #guide .ww-guide,
+    #guide .ww-guide { --ww-body-size: 15.5px; --ww-note-size: 13px; }
+    #intro .intro-left-stack { max-width: none; }
+    main .panel .ww-section-title { font-size: 52px; line-height: 1.35; }
+    main .panel .ww-section-head .head-desc { font-size: 17px; max-width: 60ch; }
+    main .panel .piece-title,
+    #guide .wg-entry-head h3 { font-size: 27px; line-height: 1.3; }
+    main .panel .kv-heading { font-size: 18.5px; line-height: 1.5; }
+    #brothers #brothers-mosaic.ww-profile-c > .mosaic-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 24px; }
+    #brothers .ww-profile-c .ww-profile-traits > li { font-size: 13.5px; }
+    #brothers .ww-profile-c .bd-head > .bd-role { font-size: 12.5px; }
+    #npc .ww-npc-name { font-size: 23px; }
+    #npc .ww-npc-english { font-size: 13.5px; }
+    #openings .ww-opening-card-head h3 { font-size: 25px; }
+    #guide .wg-directory-heading { font-size: 16px; }
+    #guide .ww-guide th { font-size: 16.5px; }
+    #truck .wwtruck-category { font-size: 13.5px; }
+    #truck .wwtruck-thumbnail { font-size: 13px; }
+    #world .ww-place-stage figcaption h4 { font-size: 20px; }
+  }
+}
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) body #intro #intro-story-grid .intro-whole-body > p + p::before { content: ""; display: block; height: 1px; margin: 12px 0px; background: var(--brass-line); opacity: 0.552; }
+
+/* WW/truck-ui.css */
+@media (min-width: 960px) and (min-height: 720px) {
+  html:has(> :where(body) > :where(#top)[data-ww-layout="full"]) #truck .wwtruck-rail { position: sticky; inset-block-start: calc(var(--site-header-height) + 8px); }
+}
+
+/* WW/openings-ui.css */
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #openings .ww-opening-card-head { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; min-height: 0px; gap: 8px; align-items: center; margin: 0px 0px 10px; padding: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #openings .ww-opening-number { grid-area: 1 / 1; font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 400; font-stretch: normal; font-size: 32px; line-height: 1; font-family: Anton, sans-serif; color: var(--stamp-red); letter-spacing: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) main #openings .ww-opening-card-head h3 { grid-area: 2 / 1 / auto / -1; font: 600 22px / 1.4 Paperozi, sans-serif; margin: 0px; padding: 0px; border: 0px; background: none; color: var(--ink); }
+@media (max-width: 620px) {
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) main #openings .ww-opening-card-head h3 { font-size: 20px; }
+}
+
+/* WW/guide-directory.css */
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #main > #guide .ww-section-head { --guide-stamp-size: 62px; position: relative; min-height: var(--guide-stamp-size); padding-inline-end: 84px; padding-bottom: 14px; border-bottom: 3px solid var(--brass); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #main > #guide .ww-section-head::after { content: "DOC\a 379"; white-space: pre; position: absolute; top: 0px; right: 4px; inset-inline-start: auto; margin: 0px; box-sizing: border-box; width: var(--guide-stamp-size); height: var(--guide-stamp-size); display: grid; place-items: center; text-align: center; border: 2px solid var(--stamp-red); color: var(--stamp-red); font: 700 12px/1.2 var(--font-mono); transform: rotate(-7.02deg); pointer-events: none; }
+@media (max-width: 600px) {
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #main > #guide .ww-section-head { --guide-stamp-size: 48px; padding-inline-end: 62px; }
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #main > #guide .ww-section-head::after { font-size: 10px; }
+}
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module.ww-guide { display: grid; grid-template-columns: minmax(0px, 1fr); gap: 24px; align-items: start; background: none; color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module > nav.wg-directory { display: grid; grid-template-columns: minmax(0px, 1fr); gap: 14px; min-width: 0px; position: static; max-height: none; margin: 0px; padding: 14px 12px; background: #141316; color: var(--paper); border: 1px solid rgba(244,236,224,.10); border-top: 2px solid var(--stamp); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-directory-group { display: flex; flex-direction: column; gap: 14px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-directory-heading { margin: 0px; padding-bottom: 5px; font: 700 11.5px/1.3 var(--r-mono); letter-spacing: .04em; color: var(--muted); border-bottom: 1px solid rgba(244,236,224,.10); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-directory-heading::after { content: none; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-directory .wg-item-selector { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 4px; margin: 0px; }
+@media (min-width: 960px) {
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module.ww-guide { grid-template-columns: minmax(220px, 260px) minmax(0px, 1fr); }
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module > nav.wg-directory { position: static; max-height: none; box-sizing: border-box; overflow: visible; }
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-directory .wg-item-selector { grid-template-columns: minmax(0px, 1fr); }
+}
+
+/* WW/guide-reading.css */
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) main #guide .ww-guide { --ww-body-size: 14px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-entry-head h3 { font: 700 22px/1.35 var(--font-label); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .wg-pieces,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .wg-status-guide { counter-reset: ww-subsection 0; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-pieces :is(.wg-section, .wg-fragment, .wg-prompt-block, .wg-model-support-section, .wg-model-section, .wg-command-group) > h4,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-command-heading > h4,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-status-card > h4 { display: flex; align-items: baseline; gap: 10px; margin: 0px 0px 8px; padding: 0px; border: 0px; background: none; font: 600 16px / 1.5 Paperozi, sans-serif; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-pieces :is(.wg-section, .wg-fragment, .wg-prompt-block, .wg-model-support-section, .wg-model-section, .wg-command-group) > h4::before,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-command-heading > h4::before,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-status-card > h4::before { counter-increment: ww-subsection 1; content: counter(ww-subsection, decimal-leading-zero); flex: 0 0 auto; min-width: 2ch; color: var(--stamp-red); font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 600; font-stretch: normal; font-size: 14px; line-height: 1.5; font-family: Paperozi, sans-serif; }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-status-card > h4::before { color: var(--status-red); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-model-card > header > h4 { font: 600 16px / 1.5 Paperozi, sans-serif; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-pieces :is(.wg-section, .wg-fragment) { border-top: 0px; padding-top: 0px; }
+@media (max-width: 600px) {
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-entry-head h3 { font-size: 20px; }
+}
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-command-group > h4,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-status-guide .wg-status-card h4 { display: flex; align-items: baseline; gap: 10px; margin: 0px 0px 8px; padding: 0px; font: 600 16px / 1.5 Paperozi, sans-serif; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-command-group > h4::before { counter-increment: ww-subsection 1; content: counter(ww-subsection, decimal-leading-zero); flex: 0 0 auto; min-width: 2ch; color: var(--stamp-red); font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 600; font-stretch: normal; font-size: 14px; line-height: 1.5; font-family: Paperozi, sans-serif; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .wg-item { counter-reset: ww-subsection 0; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-status-field-table :is(th, td) { font-size: 14px; line-height: 1.75; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-entry-head h3 { border-left: 2px solid var(--brass); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-entry-head { margin-bottom: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-entry-head h3 { padding: 0px 0px 8px; margin: 0px 0px 16px; border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid var(--brass); background: none; color: var(--ink); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-command-heading { align-items: center; gap: 8px; margin: 0px 0px 8px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-guide .wg-command-heading > h4 { margin: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module :is(h4, summary)::before { content: none; counter-increment: none; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-table-title { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 12px; position: relative; min-height: 52px; margin: 0px; padding: 13px 16px; border: 1px solid var(--brass); background: var(--paper-deep); color: var(--ink); font: 500 16px/1.6 var(--font-label); text-align: center; word-break: keep-all; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module :is(.wg-model-support-table, .wg-progress-table) tr { height: 82px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module :is(.wg-model-support-table, .wg-progress-table, .wg-status-field-table) :is(th, td) { vertical-align: middle; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-status-field-table tbody tr { min-height: 82px; align-items: center; }
+@media (max-width: 650px) {
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-table-disclosure > .wg-table-title { padding-inline: 56px; }
+}
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-table-title + :not(table):not(.wg-status-field-table) { margin-top: 12px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-model-support-table + :is(p, .wg-support-notes),
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-settings-table-unit > p { margin-top: 12px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module :is(.wg-control-panel, .wg-content) { background: var(--ink); color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-entry-head > h3 { background: none; color: var(--paper); border-color: var(--brass); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content :is(.wg-local-platform > [data-wg-local-page], .wg-setting-cards > .wg-section, .wg-setting-cards > .wg-fragment, .wg-setting-box, .wg-status-card, .wg-model-card, .wg-support-notes) { background: none; color: var(--paper); border-color: transparent; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content :is(h4, h5, .wg-inline-label, .wg-support-label) { color: var(--brass); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content :is(p, li, .wg-value, .wg-support-value, .wg-support-statement, .wg-command-description, .wg-setting-path, .wg-model-defaults) { color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content :is(.wg-table-title, .wg-model-support-section > h4, .wg-table-disclosure > summary, .wg-setting-cards > .wg-section > h4, .wg-setting-cards > .wg-fragment > h4) { background: none; color: var(--brass); border-color: transparent; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-table-title { border-color: transparent; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content :is(.wg-model-support-table, .wg-status-field-table) { background: none; color: var(--paper); border-color: transparent; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content :is(.wg-model-support-table, .wg-status-field-table) :is(th, td) { background: none; border-top-color: transparent; border-right-color: transparent; border-left-color: transparent; border-bottom-color: var(--brass); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content :is(.wg-model-support-table, .wg-status-field-table) th { color: var(--brass); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content :is(.wg-model-support-table, .wg-status-field-table) td { color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-choice { background: none; color: var(--paper); border-color: transparent; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-choice { background-image: ; background-position-x: ; background-position-y: ; background-size: ; background-repeat: ; background-attachment: ; background-origin: ; background-color: ; background-clip: content-box; color: var(--paper); border-color: transparent; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-highlight { background: linear-gradient(transparent 60%,color-mix(in srgb,var(--brass) 30%,transparent) 60%,color-mix(in srgb,var(--brass) 30%,transparent) 94%,transparent 94%); color: var(--paper); }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-copy-block-body :is(p, li, pre, code, span) { color: var(--ink); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-separator { color: var(--brass); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-choices { display: block; text-align: left; line-height: 1.8; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-choice { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-separator { display: inline; margin: 0px 5px; padding: 0px; font-size: 13px; line-height: inherit; white-space: normal; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-support-table tr { height: auto; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-support-table :is(th, td) { vertical-align: top; text-align: left; line-height: 1.7; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-extra { display: block; line-height: 1.7; text-align: left; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-table-title { padding-inline: 10px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-support-table { border-collapse: collapse; border: 0px; background: none; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-support-table :is(th, td) { border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid var(--brass); background: none; padding: 12px 10px; vertical-align: top; line-height: 1.7; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-support-table th + td { padding-left: 12px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-support-table th { color: var(--brass); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-support-table tr { height: auto; min-height: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-support-table th { width: 56px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-support-table :is(th, td) { padding: 12px 10px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-support-table th + td { padding-left: 12px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-table-title,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-support-section > h4,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-support-section > .wg-table-disclosure > summary,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-table-title,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-table-title { display: flex; align-items: center; justify-content: flex-start; min-height: 44px; margin: 0px; padding: 10px 54px 10px 12px; border-right: 0px; border-left: 0px; border-image: none; border-top: 2px solid var(--brass); border-bottom: 1px solid var(--brass); background: var(--tar); color: var(--brass); font: 600 16px / 1.5 Paperozi, sans-serif; text-align: left; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-table-disclosure[open] > .wg-table-title { margin-bottom: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-support-section > .wg-table-disclosure[open] > summary { margin-bottom: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-table-title + * { margin-top: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-choice { display: inline; margin: 0px; padding: 0px; border: 0px; line-height: inherit; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation .wg-model-extra { margin-top: 6px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-setting-path,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-model-support-section > h4,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-table-disclosure > summary,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-table-title { box-sizing: border-box; display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-height: 46px; margin: 0px; padding: 10px 54px 10px 12px; border-right: 0px; border-left: 0px; border-image: none; border-top: 2px solid var(--brass); border-bottom: 1px solid var(--brass); background: var(--tar); color: var(--brass); font: 600 16px / 1.5 Paperozi, sans-serif; text-align: left; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-setting-path li { color: inherit; font: inherit; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-pieces:has(> .wg-setting-path) { row-gap: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content :is(.wg-table-title, .wg-model-support-section > h4, .wg-model-support-section > .wg-table-disclosure > summary),
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-setting-path,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-setting-path li { font-family: Paperozi, sans-serif; font-size: 16px; font-weight: 600; line-height: 24px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-setting-path,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-model-support-section > h4,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-model-support-section > .wg-table-disclosure > summary,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-table-disclosure > summary,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #guide-5 .wg-settings-table-unit:first-child .wg-table-title,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-operation > .wg-table-disclosure > summary { border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid color-mix(in srgb,var(--brass) 45%,transparent); background: none; min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-support-table :is(th, td) { border-bottom-color: color-mix(in srgb,var(--brass) 25%,transparent); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-card :is(header, h5, .wg-model-setting) { border-color: transparent; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #main > #guide { --section-max: min(1100px,calc(100vw - var(--panel-gutters))); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) body:not(.ww-landing) #main > #guide.ww-guide-ready { width: 100%; max-width: var(--section-max); padding: 32px 0px 40px; background: none; color: var(--paper); }
+@media (max-width: 600px) {
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) body:not(.ww-landing) #main > #guide.ww-guide-ready { padding: 24px 0px 32px; }
+}
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-section-head { --guide-stamp-size: clamp(46px,10vw,64px); min-height: var(--guide-stamp-size); padding-right: calc(var(--guide-stamp-size) + 16px); padding-bottom: 14px; border-bottom: 3px solid var(--brass); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide .ww-section-head::after { content: "DOC\a 379"; white-space: pre; position: absolute; top: 4px; right: 4px; box-sizing: border-box; width: var(--guide-stamp-size); height: var(--guide-stamp-size); display: grid; place-items: center; text-align: center; border: 2px solid var(--stamp-red); color: var(--stamp-red); font: 700 12px/1.15 var(--font-mono); transform: rotate(-7.02deg); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #wg-control-panel.wg-control-panel { background: var(--ink-panel); color: var(--paper); border: 1px solid rgba(244,236,224,.10); padding: clamp(18px, 2.4vw, 32px); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #wg-control-panel #wg-content.wg-content { background: none; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #wg-control-panel #wg-content .wg-status-card { background: var(--ink-cab); color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #wg-control-panel #wg-content :is(.wg-reference-link, .wg-resource-link) { color: var(--status-red); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #wg-control-panel #wg-content .wg-copy-block-head > h4 { color: var(--ink); }
+
+/* WW/guide.css */
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-support-table th,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-support-table td { color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-status-field-table :is(tbody, tr, th, td),
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-status-field-table tbody tr:nth-child(2n) { background: none; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-status-field-table td { color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-status-field-table th { color: var(--brass); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-note { margin-block: 12px 0px; border-inline-start: 2px solid var(--r-paper-rule,var(--paper-line)); padding-inline-start: 12px; color: var(--muted); font-size: 13px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-status-card { border: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-status-card > .wg-table-title,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-status-card > .wg-table-disclosure > summary { padding-left: 0px; color: var(--brass); background: none; border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid color-mix(in srgb,var(--brass) 45%,transparent); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-card > header > h4 { color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-model-highlight { background: linear-gradient(transparent 42%,color-mix(in srgb,var(--brass) 80%,transparent) 42%,color-mix(in srgb,var(--brass) 80%,transparent) 96%,transparent 96%); color: var(--paper); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-copy-block-body { padding: 10px 12px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-copy-block-body .wg-code { margin: 0px; padding: 0px; border: 0px; background: none; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content .wg-copy-block-body > :first-child { margin-top: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content ol.wg-play-list > li { background: none; color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module .wg-content ol.wg-play-list > li::before { color: var(--stamp-red); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content { background: var(--ink); color: var(--paper); --wg-line: color-mix(in srgb,var(--brass) 45%,transparent); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content :is(.wg-status-notes, .wg-status-guide, .wg-status-input-stack, .wg-status-card, .wg-status-example-grid) { background: none; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content :is(.wg-section, .wg-fragment, .wg-prompt-block, .wg-model-support-section, .wg-model-section, .wg-command-group, .wg-setting-box) > h4 { display: flex; align-items: baseline; gap: 8px; margin: 0px 0px 10px; padding: 0px; border: 0px; background: none; color: var(--brass); font: 600 16px / 1.5 Paperozi, sans-serif; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content :is(.wg-table-title, .wg-table-disclosure > summary, .wg-model-section > h4) { box-sizing: border-box; position: relative; display: flex; align-items: center; gap: 8px; min-height: 40px; margin: 0px 0px 10px; padding: 8px 12px; border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid color-mix(in srgb,var(--brass) 45%,transparent); background: none; color: var(--brass); font: 600 16px / 1.5 Paperozi, sans-serif; text-align: left; word-break: keep-all; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-card > .wg-table-title,
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-card > .wg-table-disclosure > summary { padding-inline: 0px; margin-bottom: 8px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content :is(.wg-setting-cards, .wg-model-defaults, .wg-support-notes, .wg-model-card) :is(h4, h5) { color: var(--paper); }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content :is(p, li, .wg-value, .wg-support-value, .wg-support-statement, .wg-default-values, .wg-command-description) { color: var(--paper); font-size: 14px; line-height: 1.75; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-resource-link { color: var(--stamp-red); text-underline-offset: 3px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-support-table { width: 100%; table-layout: fixed; border-collapse: collapse; border: 0px; background: none; color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-support-table tr { height: auto; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-support-section .wg-model-support-table :is(th, td) { padding: 7px 10px; border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid color-mix(in srgb,var(--brass) 28%,transparent); background: none; font: 400 14px/1.6 var(--font-body); vertical-align: top; text-align: left; word-break: keep-all; overflow-wrap: anywhere; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-support-section .wg-model-support-table th { width: 96px; color: var(--muted); font: 600 13px/1.6 var(--font-label); white-space: normal; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-support-section .wg-model-support-table th + td { border-left: 1px solid color-mix(in srgb,var(--brass) 20%,transparent); padding-left: 12px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-support-table td { color: var(--paper); font-size: 14px; line-height: 1.65; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-operation .wg-model-support-table th { width: 68px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-settings-table-grid .wg-model-support-table th { width: 104px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-choice { background: none; border: 0px; padding: 0px; color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-separator { color: var(--muted); margin: 0px 4px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-extra { color: var(--muted); font-size: 12px; line-height: 1.7; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-choices { line-height: 1.8; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-card { padding: 10px 12px; border: 0px; background: none; color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-card > header { margin: 0px 0px 8px; padding: 0px; border: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-card > header > h4 { margin: 0px; color: var(--paper); font: 600 16px / 1.45 Paperozi, sans-serif; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-card p { font-size: 14px; line-height: 1.65; color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-grid { gap: 12px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-setting-path li { gap: 6px; margin: 0px; color: inherit; font: inherit; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-setting-path li + li::before { content: "→"; color: var(--muted); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-progress-table { display: block; width: 100%; border: 0px; background: none; color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-progress-table tr { display: block; height: auto; margin: 0px 0px 12px; padding: 0px; border-bottom: 1px solid color-mix(in srgb,var(--brass) 30%,transparent); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-progress-table tr:last-child { margin-bottom: 0px; border-bottom: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-progress-table th { display: block; width: auto; margin: 0px; padding: 12px; border: 0px; background: none; color: var(--brass); font: 600 15px / 1.5 Paperozi, sans-serif; text-align: left; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content #guide-0 .wg-progress-table td { display: block; padding: 12px; border: 0px; background: none; color: var(--paper); font-size: 15px; line-height: 1.75; text-align: left; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-field-table { display: block; width: 100%; border: 0px; background: none; color: var(--paper); font: 400 13px/1.55 var(--font-body); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-field-table :is(thead, tbody, tr, th, td) { background: none; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-field-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); background: none; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-field-table tbody { display: grid; grid-template-columns: repeat(2, minmax(0px, 1fr)); gap: 0px 18px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-field-table tr { display: grid; grid-template-columns: 124px minmax(0px, 1fr); align-items: start; min-height: 0px; border-bottom: 1px solid rgba(244,236,224,.14); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-field-table :is(th, td) { width: auto; padding: 7px 6px; border: 0px; font-size: var(--wg-fs-low); line-height: 1.55; vertical-align: top; overflow-wrap: anywhere; word-break: keep-all; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-field-table th { color: var(--wg-name); font-family: var(--font-mono); font-weight: 600; min-width: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-field-table th code { display: inline-block; padding: 2px 7px; border-radius: 2px; background: color-mix(in srgb, var(--wg-name) 14%, transparent); color: var(--wg-name); font: 700 12.5px/1.35 var(--r-mono); }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-field-table td { color: var(--wg-ink); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-card { padding: 12px; border: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-card p { margin: 0px 0px 8px; font-size: 14px; line-height: 1.75; color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-copy-block { box-sizing: border-box; border: 1px solid var(--brass); border-radius: 2px; background: var(--paper); color: var(--ink); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-copy-block-head { padding: 8px 12px; border-bottom: 1px solid var(--brass); background: color-mix(in srgb,var(--paper) 92%,var(--ink)); color: var(--ink); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-copy-block-body { background: var(--paper); color: var(--ink); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-copy-block-body :is(p, li, pre, code, span) { color: var(--ink); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-copy-block-body .wg-code { background: none; color: var(--ink); }
+@media (max-width: 900px) {
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-settings-table-grid { columns: 2; }
+}
+@media (max-width: 650px) {
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-settings-table-grid { columns: 1; }
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-table-disclosure > summary { min-height: 40px; padding: 10px 56px 10px 12px; }
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-table-disclosure > summary::after { margin-left: auto; }
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-card > .wg-table-disclosure > summary { padding-left: 0px; padding-right: 56px; }
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-field-table tbody { grid-template-columns: minmax(0px, 1fr); }
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-field-table tr { grid-template-columns: 120px minmax(0, 1fr); }
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-field-table th code { font-size: 11.5px; padding: 2px 6px; white-space: nowrap; }
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-support-section .wg-model-support-table th { width: 88px; }
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-settings-table-grid .wg-model-support-table th { width: 92px; }
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-grid { gap: 10px; }
+}
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-section { padding-top: 0px; border-top: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-section > .wg-table-disclosure > .wg-model-grid { margin-top: 0px; margin-bottom: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-card p { margin: 0px 0px 8px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-card p:last-child { margin-bottom: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-copy-block-body { padding: 10px 12px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-copy-block-body .wg-code { margin: 0px; padding: 0px; border: 0px; font-size: 12px; line-height: 1.5; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-copy-block-body > :first-child { margin-top: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-support-table th { box-sizing: border-box; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-support-section > .wg-table-disclosure > summary { margin-bottom: 0px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content #guide-5 .wg-setting-path { padding: 8px 12px; min-height: 40px; margin: 0px; border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid color-mix(in srgb,var(--brass) 45%,transparent); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-highlight { background: linear-gradient(transparent 42%,color-mix(in srgb,var(--brass) 80%,transparent) 42%,color-mix(in srgb,var(--brass) 80%,transparent) 96%,transparent 96%); color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content ol.wg-play-list > li { background: none; color: var(--paper); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content ol.wg-play-list > li::before { color: var(--stamp-red); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-status-notes { margin-top: 12px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content #guide-5 :is(.wg-table-title, .wg-model-support-section > h4, .wg-table-disclosure > summary) { box-sizing: border-box; min-height: 40px; margin: 0px; padding: 8px 12px; border-top: 0px; border-right: 0px; border-left: 0px; border-image: none; border-bottom: 1px solid color-mix(in srgb,var(--brass) 45%,transparent); background: none; color: var(--brass); font: 600 16px / 24px Paperozi, sans-serif; text-align: left; }
+@media (max-width: 650px) {
+  :where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content #guide-5 .wg-table-disclosure > summary { padding-right: 56px; }
+}
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-operation .wg-model-choices { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-operation .wg-model-choice { display: inline-block; max-width: 100%; padding: 3px 7px; border: 0px; background: var(--paper-deep); color: var(--ink); line-height: 1.65; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-operation .wg-model-separator { flex: 0 0 auto; color: var(--brass); background: none; padding: 0px; font-size: 15px; }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-operation .wg-model-extra { color: var(--muted); background: none; }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-operation .wg-model-extra > span:first-child { display: inline-block; margin-inline-end: 6px; padding: 0 9px 0 7px; background: var(--stamp, #a81712); color: var(--paper); font-weight: 700; transform: skewX(-6deg); }
+:where(html:has(> :where(body) > :where(#top)[data-ww-layout="full"])) #guide #ww-guide-module #wg-content.wg-content .wg-model-section .wg-model-highlight { color: inherit; background: linear-gradient(transparent 56%,color-mix(in srgb,var(--cyan) 48%,transparent) 56%,color-mix(in srgb,var(--cyan) 48%,transparent) 94%,transparent 94%); padding: 0px; margin: 0px; border: 0px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* preview-argon/retro97.css */
+html:has(> :where(body) > :where(#top)[data-ww-layout="full"]) #main > .panel:not(#home, .ww-page-leaving) { inline-size: var(--r-fit); max-inline-size: none; margin-inline: auto; padding-inline: 0px; }
+
+/* 홈페이지는 이 글꼴을 HTML 안에서 선언한다. */
+@font-face { font-family:Anton; src:url('https://cdn.jsdelivr.net/npm/@fontsource/anton@5.0.8/files/anton-latin-400-normal.woff2') format('woff2'); font-weight:400; font-style:normal; font-display:swap }
+@font-face { font-family:Paperozi; src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2') format('woff2'); font-weight:600; font-style:normal; font-display:swap }
+/* NODY owns the document shell and keeps the authored profile inside #top. */
+html:has(>body>#top) {
+  --site-header-height:127px;
+  --r-chapter-nav-height:56px;
+  --r-footer-height:calc(var(--r-chapter-nav-height) + env(safe-area-inset-bottom, 0px));
+  --site-footer-height:var(--r-footer-height);
+  scroll-padding-top:var(--site-header-height);
+}
+#top {
+  display:contents;
+  --ww-body-size:14px;
+  --ww-body-leading:1.75;
+}
+@media (max-width: 650px) {
+  #top { --ww-body-size:12px; --ww-body-leading:1.55; }
+  #top main .panel .ww-section-head .head-desc { font-size:14px; line-height:1.6; }
+}
+@media(min-width:1040px) {
+  #top { --ww-body-size:16px; --ww-body-leading:1.8; --ww-label-column:120px }
+}
+body:has(>#top) { margin:0; padding:0; background:var(--tar); }
+#main>.panel { position:relative; isolation:isolate; contain:style }
+.scene {
+  position:absolute; inset:-90px auto -90px 50%; width:100vw; transform:translate3d(-50%,0,0);
+  z-index:-1; pointer-events:none; overflow:clip; contain:strict; background:transparent;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 220px,#000 calc(100% - 220px),transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0%,#000 220px,#000 calc(100% - 220px),transparent 100%);
+}
+#intro .scene {
+  inset:0 auto -90px 50%;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - 220px),transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 calc(100% - 220px),transparent 100%);
+}
+#main { overflow-x:clip }
+.scene img {
+  position:absolute; inset:-64px auto auto -64px; width:calc(25% + 32px); max-width:none;
+  height:calc(min(25%,25vh) + 32px); object-fit:cover; object-position:center 35%;
+  filter:blur(12px) saturate(1.25) brightness(.58); transform-origin:0 0; transform:scale(4);
+  opacity:.644; will-change:transform;
+}
+.scene img:first-child:not(:last-child) {
+  width:calc(17.5% + 16px);
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 92%);
+  mask-image:linear-gradient(90deg,#000 0%,#000 45%,transparent 92%);
+}
+.scene img:last-child:not(:first-child) {
+  left:auto; right:-64px; width:calc(17.5% + 16px); transform-origin:100% 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 8%,#000 55%,#000 100%);
+  mask-image:linear-gradient(90deg,transparent 8%,#000 55%,#000 100%);
+}
+.scene::after { content:""; position:absolute; inset:0; background:
+  radial-gradient(ellipse at 14% 34%,rgba(54,236,224,.075),transparent 54%),
+  radial-gradient(ellipse at 86% 34%,rgba(242,53,42,.075),transparent 54%),
+  linear-gradient(180deg,rgba(13,11,9,.42) 0%,rgba(13,11,9,.66) 46vh,var(--tar) 100vh) }
+#top #main>.panel { min-height:0; height:auto; padding-block:48px 56px; scroll-margin-top:0 }
+#top #main>.panel + .panel { padding-block-start:88px }
+#top #main>.panel + .panel::before {
+  content:""; display:block; height:9px; margin:0 0 40px;
+  background:
+    linear-gradient(rgba(244,236,224,.68),rgba(244,236,224,.68)) 50% 0 / 1.5px 9px no-repeat,
+    linear-gradient(var(--wyatt),var(--wyatt)) calc(50% - 20px) 3px / 26px 2.5px no-repeat,
+    linear-gradient(var(--wade),var(--wade)) calc(50% + 20px) 3px / 26px 2.5px no-repeat,
+    linear-gradient(90deg,transparent,rgba(244,236,224,.32)) left 4px / calc(50% - 48px) 1px no-repeat,
+    linear-gradient(90deg,rgba(244,236,224,.32),transparent) right 4px / calc(50% - 48px) 1px no-repeat;
+}
+#top #main>#intro { padding-block-start:24px }
+#top .ww-site-header { contain:layout style; transform:translateZ(0) }
+#top .ww-site-header>.masthead,#top .ww-site-header>nav.chapter-nav { inline-size:var(--r-fit); padding-inline:0 }
+#top .ww-site-header>nav.chapter-nav { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); overflow:visible }
+#top .ww-site-header>nav.chapter-nav>label { min-width:0; padding-inline:2px; justify-content:center }
+#top .ww-site-header>nav.chapter-nav::after { display:none }
+@media(min-width:901px) {
+  #top .ww-site-header>nav.chapter-nav>label { justify-content:start; padding-inline:12px }
+}
+/* 지금 화면에 있는 구획을 스크립트 없이 메뉴에 표시한다. 화면 위쪽 35% 선에 걸친 구획이 현재 구획이다. */
+#top { timeline-scope:--c-intro,--c-brothers,--c-truck,--c-world,--c-npc,--c-openings,--c-guide,--c-radio }
+#main>.panel { view-timeline-inset:35% 65% }
+#main>#intro { view-timeline-name:--c-intro } #top .chapter-nav>label[for="jump-intro"] { animation:ww-here 1ms linear; animation-timeline:--c-intro }
+#main>#brothers { view-timeline-name:--c-brothers } #top .chapter-nav>label[for="jump-brothers"] { animation:ww-here 1ms linear; animation-timeline:--c-brothers }
+#main>#truck { view-timeline-name:--c-truck } #top .chapter-nav>label[for="jump-truck"] { animation:ww-here 1ms linear; animation-timeline:--c-truck }
+#main>#world { view-timeline-name:--c-world } #top .chapter-nav>label[for="jump-world"] { animation:ww-here 1ms linear; animation-timeline:--c-world }
+#main>#npc { view-timeline-name:--c-npc } #top .chapter-nav>label[for="jump-npc"] { animation:ww-here 1ms linear; animation-timeline:--c-npc }
+#main>#openings { view-timeline-name:--c-openings } #top .chapter-nav>label[for="jump-openings"] { animation:ww-here 1ms linear; animation-timeline:--c-openings }
+#main>#guide { view-timeline-name:--c-guide } #top .chapter-nav>label[for="jump-guide"] { animation:ww-here 1ms linear; animation-timeline:--c-guide }
+#main>#radio { view-timeline-name:--c-radio } #top .chapter-nav>label[for="jump-radio"] { animation:ww-here 1ms linear; animation-timeline:--c-radio }
+@keyframes ww-here { from,to { background:var(--paper); color:var(--ink); box-shadow:inset 0 3px var(--wade) } }
+#top summary { cursor:pointer }
+#top :is(img,.ww-opening-card):not(summary img,a img) { cursor:default }
+#top :is(p,pre,code,.wg-copy-block-body,.wg-command-description) { user-select:text; -webkit-user-select:text }
+#top summary:focus-visible { outline:2px solid var(--wyatt); outline-offset:-3px }
+#top details[name]:not([name=twins]) { display:contents }
+#top details[name]:not([name=twins])::details-content { display:none }
+#top details[name]:not([name=twins])>summary { list-style:none }
+#top details[name]>summary::-webkit-details-marker { display:none }
+#top details[name][open]:not([name=twins])>summary { pointer-events:none }
+#top a:not([href]) { cursor:text; user-select:text; -webkit-user-select:text; overflow-wrap:anywhere }
+body #main #npc .ww-npc-catalog [open]>.ww-npc-catalog-thumb .ww-npc-thumb-frame::after { opacity:0 }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+#top details[name]:not([name=twins])>summary { transition:background-color .158s, color .158s, filter .158s }
+#top details[name]:not([name=twins])>summary:hover { filter:brightness(1.16) }
+#top details[name]:not([name=twins])>summary:active { filter:brightness(.83) }
+@keyframes settle { from { opacity:.72; translate:0 4px } to { opacity:1; translate:0 } }
+#main .end.ww-closing {
+  width:var(--r-fit); margin:28px auto 0; padding:26px 0 36px; position:relative;
+  container-type:inline-size; border-top:0; color:var(--muted);
+  background:
+    linear-gradient(90deg,var(--wyatt) 0 50%,var(--wade) 50% 100%) left top / 100% 3px no-repeat,
+    linear-gradient(rgba(244,236,224,.12),rgba(244,236,224,.12)) left 6px / 100% 1px no-repeat;
+}
+.end.ww-closing .end-meta {
+  display:flex; justify-content:space-between; gap:12px; padding:4px 0 18px;
+  font:400 11.5px/1.35 var(--r-mono); letter-spacing:.06em; color:var(--muted);
+}
+.ww-closing .end-meta::before { content:none }
+.ww-closing .end-meta b { color:var(--paper); font-weight:700; letter-spacing:.12em }
+.ww-closing .end-meta>span { text-align:right }
+.ww-closing .end-meta>span>span { display:block }
+.ww-closing .end-mark .end-twins {
+  display:flex; align-items:baseline; gap:.28em;
+  font:400 clamp(22px,4.2cqi,42px)/1 Anton,sans-serif;
+  letter-spacing:.04em; color:rgba(244,236,224,.78);
+}
+.ww-closing .end-twins span:first-child { color:var(--wyatt); opacity:.85 }
+.ww-closing .end-twins em { font-style:normal; color:rgba(244,236,224,.35) }
+.ww-closing .end-twins span:last-child { color:var(--wade); opacity:.88 }
+.ww-closing .end-mark>strong {
+  display:block; margin-top:.02em; font:400 min(210px,23.5cqi)/.92 Anton,sans-serif;
+  letter-spacing:-.01em; color:var(--paper); opacity:.16; user-select:none;
+}
+#top .r-waybill-stamp { filter:none }
+#intro .r-waybill-stamp { animation:r-waybill-thunk .237s ease-out both }
+#intro .ww-intro-flip summary { display:grid; list-style:none; width:100%; height:100% }
+#brothers .ww-brothers-tabs summary,#world .ww-road-tabs summary,#truck .wwtruck-category {
+  display:flex; align-items:center; justify-content:center; text-align:center; min-width:0
+}
+#brothers .ww-brothers-tabs summary,#world .ww-road-tabs summary {
+  flex:1 0 auto; min-height:44px; padding:6px 8px; border-top:3px solid transparent; border-radius:3px 3px 0 0;
+  background:var(--ww-control-face); color:var(--paper); font:600 13px/1.35 var(--font-body)
+}
+#brothers .ww-brothers-tabs { margin-block-end:max(24px,1.85em); }
+#brothers .ww-brothers-tabs [open]>summary { border-color:var(--muted); background:var(--paper); color:var(--ink) }
+#world .ww-road-tabs summary { min-height:46px; background:var(--ww-tag); font:var(--ww-t4) }
+#world .ww-road-tabs [open]>summary, #world:has([open]>.ww-place-selector) .ww-road-tabs #places>summary { border-color:var(--wade); background:var(--ink); color:var(--wyatt) }
+#brothers:has(#b0[open]) .profile-section:not(#profile-0,#profile-1),
+#brothers:has(#b1[open]) .profile-section:not(#profile-2),
+#brothers:has(#b2[open]) .profile-section:not(#profile-3,#profile-4),
+#brothers:has(#b3[open]) .profile-section:not(#profile-5) { display:none }
+#world:not(:has(#w0[open])) #world-0,
+#world:not(:has(#w1[open])) #world-1,
+#world:not(:has(#w2[open])) #world-2,
+#world:not(:has(#w3[open])) #world-3,
+#world:not(:has(#w4[open])) #world-4,
+#world:not(:has(#w5[open])) #world-5,
+#world:not(:has(#places[open],[open]>:is(.ww-place-selector,.ww-atlas-pin))) #world-places { display:none!important }
+#world .ww-place-stage { animation:settle .237s ease-out }
+#main #world #world-places .ww-place-stage { display:flex; flex-direction:column }
+#main #world .ww-place-stage>img { order:-1; display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover }
+#main #world #world-places .ww-place-stage h4 { margin:0 0 6px; padding:0; color:var(--ink); font:var(--ww-item) }
+#main #world #world-places .ww-place-stage p { color:var(--ink); text-shadow:none }
+#main #world #q0>.ww-atlas-pin::before { background:var(--stamp-red); width:18px; height:18px }
+#world:not(:has(:is(#p0,#q0)[open],#places[open])) .ww-place-stage:nth-of-type(1),
+#world:not(:has(:is(#p1,#q1)[open])) .ww-place-stage:nth-of-type(2),
+#world:not(:has(:is(#p2,#q2)[open])) .ww-place-stage:nth-of-type(3),
+#world:not(:has(:is(#p3,#q3)[open])) .ww-place-stage:nth-of-type(4),
+#world:not(:has(:is(#p4,#q4)[open])) .ww-place-stage:nth-of-type(5),
+#world:not(:has(:is(#p5,#q5)[open])) .ww-place-stage:nth-of-type(6) { display:none!important }
+body #main #world [open]>.ww-place-selector,body #main #world:has(#places[open]) #p0>.ww-place-selector { border-color:var(--stamp); box-shadow:inset 3px 0 var(--wade) }
+body #main #world [open]>.ww-place-selector img { opacity:1 }
+#truck .wwtruck-group-panel { visibility:visible; pointer-events:auto }
+#truck:not(:has(#c0[open])) .wwtruck-group-panel:nth-child(1),
+#truck:not(:has(#c1[open])) .wwtruck-group-panel:nth-child(2),
+#truck:not(:has(#c2[open])) .wwtruck-group-panel:nth-child(3) { display:none }
+@media(min-width:721px) { #truck .wwtruck-shell { grid-template-columns:minmax(252px,24%) minmax(0,1fr) } }
+#main #truck .wwtruck-category { white-space:nowrap; padding-inline:2px }
+#main #truck .wwtruck-categories { grid-template-columns:1fr 1fr 1.4fr }
+#truck [open]>.wwtruck-category { border-color:var(--wade); background:var(--paper); color:var(--ink); font-weight:700 }
+#truck .wwtruck-thumbnail>img { display:block; width:var(--wwtruck-preview-width,56px); aspect-ratio:3/2; border-radius:2px; object-fit:cover }
+#truck :not([open])>.wwtruck-thumbnail>img { filter:brightness(.66) }
+#truck .wwtruck-thumbnail>span { display:block; font:500 12.5px/1.3 var(--r-korean); text-align:left }
+body #main #truck [open]>.wwtruck-thumbnail { background:var(--paper); color:var(--ink); border-inline-start-color:var(--wade) }
+#truck [open]>.wwtruck-thumbnail>span { font-weight:700 }
+#truck .wwtruck-visual>*,#truck .wwtruck-captions>div { display:none }
+#truck .wwtruck-visual img { width:100%; height:100%; object-fit:cover }
+#truck .plan { position:relative; width:100%; height:100% }
+#truck .plan img { object-fit:contain }
+#truck .wwtruck-sleep-slot { --slot-left:51%; --slot-top:69% }
+#truck .wwtruck-sleep-slot:only-of-type { --slot-top:77% }
+#truck .wwtruck-sleep-slot:nth-of-type(2) { --slot-top:84% }
+#truck .is-outside { --slot-top:56% }
+#truck .is-alternative { --slot-left:50%; --slot-top:49% }
+#truck .wwtruck-sleep-diagram:last-child .is-alternative { --slot-left:65%; --slot-top:27% }
+#truck .wwtruck-plan-labels { position:absolute; inset:0 }
+#truck .wwtruck-label:nth-child(1) { left:50%; top:9% }
+#truck .wwtruck-label:nth-child(2) { left:33%; top:24% }
+#truck .wwtruck-label:nth-child(3) { left:67%; top:24% }
+#truck .wwtruck-label:nth-child(4) { left:50%; top:36% }
+#truck .wwtruck-label:nth-child(5) { left:50%; top:48% }
+#truck .wwtruck-label:nth-child(6) { left:51%; top:72% }
+#truck .wwtruck-label:nth-child(7) { left:50%; top:88% }
+#truck .wwtruck-captions h3 { margin:0; padding:0 0 4px; color:var(--ink); font:700 16px/1.35 var(--font-body) }
+#truck .wwtruck-captions p:first-of-type { margin:0; padding-block:3px; color:var(--ink); font:400 13px/1.5 var(--font-body) }
+#truck .wwtruck-captions p:first-of-type::before { content:"SPECIFICATION"; display:block; margin-bottom:3px; color:var(--stamp); font:700 11px/1.3 var(--r-mono) }
+#truck .wwtruck-captions .wwtruck-detail { margin-top:6px; padding:5px 9px 10px; border-left:2px solid var(--r-paper-rule); background:rgb(15 14 15/.061); color:var(--ink) }
+/* Each rail remembers its choice. Only its selected full view and caption occupy space. */
+#truck:has(#c0[open]):has(#t0[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(1),
+#truck:has(#c0[open]):has(#t1[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(2),
+#truck:has(#c0[open]):has(#t2[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(3),
+#truck:has(#c0[open]):has(#t3[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(4),
+#truck:has(#c0[open]):has(#t4[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(5),
+#truck:has(#c0[open]):has(#t5[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(6),
+#truck:has(#c0[open]):has(#t6[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(7),
+#truck:has(#c0[open]):has(#t7[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(8),
+#truck:has(#c0[open]):has(#t8[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(9),
+#truck:has(#c1[open]):has(#t9[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(10),
+#truck:has(#c1[open]):has(#t10[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(11),
+#truck:has(#c1[open]):has(#t11[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(12),
+#truck:has(#c1[open]):has(#t12[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(13),
+#truck:has(#c1[open]):has(#t13[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(14),
+#truck:has(#c1[open]):has(#t14[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(15),
+#truck:has(#c1[open]):has(#t15[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(16),
+#truck:has(#c1[open]):has(#t16[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(17),
+#truck:has(#c1[open]):has(#t17[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(18),
+#truck:has(#c1[open]):has(#t18[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(19),
+#truck:has(#c1[open]):has(#t19[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(20),
+#truck:has(#c1[open]):has(#t20[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(21),
+#truck:has(#c1[open]):has(#t21[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(22),
+#truck:has(#c1[open]):has(#t22[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(23),
+#truck:has(#c1[open]):has(#t23[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(24),
+#truck:has(#c2[open]):has(#t24[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(25),
+#truck:has(#c2[open]):has(#t25[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(26),
+#truck:has(#c2[open]):has(#t26[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(27),
+#truck:has(#c2[open]):has(#t27[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(28),
+#truck:has(#c2[open]):has(#t28[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(29),
+#truck:has(#c2[open]):has(#t29[open]) :is(.wwtruck-visual,.wwtruck-captions)>:nth-child(30) { display:block; animation:settle .237s ease-out }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+#npc:not(:has(#ww-npc-s0[open])) .ww-npc-catalog-card:nth-child(1),
+#npc:not(:has(#ww-npc-s1[open])) .ww-npc-catalog-card:nth-child(2),
+#npc:not(:has(#ww-npc-s2[open])) .ww-npc-catalog-card:nth-child(3),
+#npc:not(:has(#ww-npc-s3[open])) .ww-npc-catalog-card:nth-child(4),
+#npc:not(:has(#ww-npc-s4[open])) .ww-npc-catalog-card:nth-child(5),
+#npc:not(:has(#ww-npc-s5[open])) .ww-npc-catalog-card:nth-child(6),
+#npc:not(:has(#ww-npc-s6[open])) .ww-npc-catalog-card:nth-child(7),
+#npc:not(:has(#ww-npc-s7[open])) .ww-npc-catalog-card:nth-child(8),
+#npc:not(:has(#ww-npc-s8[open])) .ww-npc-catalog-card:nth-child(9),
+#npc:not(:has(#ww-npc-s9[open])) .ww-npc-catalog-card:nth-child(10) { display:none }
+#main #npc #ww-npc-s0[open]>summary,
+#main #npc #ww-npc-s1[open]>summary,
+#main #npc #ww-npc-s2[open]>summary,
+#main #npc #ww-npc-s3[open]>summary,
+#main #npc #ww-npc-s4[open]>summary,
+#main #npc #ww-npc-s5[open]>summary,
+#main #npc #ww-npc-s6[open]>summary,
+#main #npc #ww-npc-s7[open]>summary,
+#main #npc #ww-npc-s8[open]>summary,
+#main #npc #ww-npc-s9[open]>summary { border-color:var(--line-strong); border-top-color:var(--paper); box-shadow:inset 0 -3px var(--red); & .ww-npc-thumb-frame img { filter:none } }
+#npc .ww-npc-catalog-card { animation:settle .237s ease-out }
+@media (min-width: 721px) {
+  body #npc .ww-npc-catalog-card p.ww-npc-english { flex-shrink: 0; padding-block-end: 24px; }
+}
+#guide .wg-item-selector summary { display:flex; align-items:center; min-height:44px; padding:4px 10px; gap:6px 8px; font:700 13px/1.35 var(--r-korean); background:#1a191d; color:rgba(244,236,224,.78); border-inline-start:3px solid transparent; border-bottom:1px solid rgba(244,236,224,.08) }
+#guide .wg-item-selector [open]>summary { border-inline-start-color:var(--wade); background:var(--paper); color:var(--ink); font-weight:800 }
+#guide #wg-content summary.wg-resource-link { text-decoration:underline; color:var(--wg-heading) }
+#guide .wg-model-support-table th span:not([class]) { display:inline-block; white-space:nowrap }
+#guide:not(:has(#g0[open])) #guide-0,
+#guide:not(:has(#g1[open])) #guide-1,
+#guide:not(:has(#g2[open])) #guide-2,
+#guide:not(:has(#g3[open])) #guide-3,
+#guide:not(:has(#g4[open])) #guide-4,
+#guide:not(:has(:is(#g5,#h5)[open])) #guide-5,
+#guide:not(:has(#g6[open])) #guide-6,
+#guide:not(:has(:is(#g7,#h7)[open])) #guide-7,
+#guide:not(:has(:is(#g8,#h8)[open])) #guide-8,
+#guide:not(:has(#g9[open])) #guide-9,
+#guide:not(:has(#g10[open])) #guide-10,
+#guide:not(:has(#g11[open])) #guide-11,
+#guide:not(:has(#g12[open])) #guide-12 { display:none!important }
+#guide .wg-item { animation:settle .237s ease-out }
+#top #guide #ww-guide-module #wg-control-panel #wg-content .wg-code { height:auto; white-space:pre-wrap; overflow-wrap:anywhere; user-select:all; -webkit-user-select:all }
+#top #guide #wg-content .wg-code code { user-select:all; -webkit-user-select:all }
+@media(min-width:651px) and (max-width:1200px) {
+  #guide #ww-guide-module #wg-control-panel #wg-content .wg-settings-table-grid { columns:1 }
+}
+@media(max-width:600px) {
+  #top .ww-section-head>.r-section-meta>span+span,#top #intro .ww-wide-title .stamp-year { display:block }
+  #top #intro .ww-wide-title .stamp-bar { height:auto; flex-wrap:wrap; align-items:center; row-gap:8px }
+  #top #intro .r-intro-route { flex-wrap:wrap; margin-block:0 }
+}
+#main #radio .radio-mosaic { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:20px; align-items:start; min-height:0; grid-template-rows:auto; height:auto }
+#main #radio #track-list { display:grid; grid-template-columns:1fr; gap:0; padding:0; margin:0; width:100%; height:auto; max-height:none; overflow:visible; border:1px solid var(--line); background:var(--ink-2) }
+#main #radio #track-list .track-card { display:flex; align-items:center; gap:8px; min-height:44px; padding:10px 12px; border:0; border-bottom:1px solid var(--line); background:none; box-shadow:none; transform:none; cursor:text }
+#main #radio #track-list .tc-title { display:block; font:var(--ww-small); color:var(--paper); white-space:normal; overflow-wrap:anywhere; animation:none }
+#main #radio .radio-side-stack { display:block; height:auto; min-height:0 }
+#main #radio .radio-memo-piece { height:auto; min-height:0 }
+@media(max-width:900px) {
+  /* 휴대폰: 메뉴는 한 줄로 밀고, 스크롤하면 로고 줄은 올라가고 메뉴 줄만 남는다. */
+  html:has(>body>#top) { --r-chapter-nav-height:46px; --site-header-height:46px; scroll-padding-top:0 }
+  #top .ww-site-header { position:sticky; inset-block-start:-71px; z-index:40 }
+  #top .ww-site-header>nav.chapter-nav { display:flex; gap:0; inline-size:100%; height:46px; min-height:46px; max-height:none; overflow:auto hidden; overscroll-behavior-x:contain; scrollbar-width:none; scroll-behavior:smooth; scroll-padding-inline:38px }
+  #top .ww-site-header>nav.chapter-nav>label { flex:none; min-height:0; height:auto; padding-inline:13px; font-size:14px }
+  #top .ww-site-header>.chapter-nav>label small { display:none }
+  #top .ww-site-header>nav.chapter-nav>.ww-na { display:grid; place-content:center; position:sticky; inset-inline:0; z-index:2; inline-size:36px; padding:0; background:var(--ink); border:0 solid var(--line); border-inline-end-width:1px }
+  #top .ww-site-header>nav.chapter-nav>.ww-na~.ww-na { border-width:0 0 0 1px }
+  .ww-na::before { content:""; width:8px; height:8px; border:solid var(--brass); border-width:0 0 2px 2px; transform:translateX(2px) rotate(45deg) }
+  .ww-na~.ww-na::before { transform:translateX(-2px) rotate(225deg) }
+  .ww-nj { flex:none; width:1px; margin:0 -1px 0 0; padding:0; border:0; opacity:0; pointer-events:none }
+
+  body #main #npc .ww-npc-catalog-picker>.ww-npc-catalog-rail { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); overflow:visible }
+  body #main #npc .ww-npc-catalog-picker :is(.ww-npc-catalog-thumb,.ww-npc-thumb-frame) { width:100%; min-width:0 }
+}
+@media(max-width:720px) {
+  #top #main>.panel { padding-block:28px 36px }
+  #top #main>.panel + .panel { padding-block-start:56px }
+  #top #main>.panel + .panel::before { margin:0 0 26px }
+  #main .end.ww-closing .end-meta { flex-direction:column; gap:6px }
+  #main .end.ww-closing .end-meta > span { text-align:left }
+  #brothers .ww-profile-c .ww-brothers-tabs { margin-block-end:20px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); overflow:visible }
+  #brothers .ww-brothers-tabs summary { grid-column:span 2; padding-inline:4px }
+  #brothers .ww-brothers-tabs details:nth-child(n+4)>summary { grid-column:span 3 }
+  #brothers .ww-brothers-tabs [open]>summary { border-color:var(--stamp); box-shadow:inset 1px 0 var(--ink),inset -1px 0 var(--ink),inset 0 -1px var(--ink) }
+  #world .ww-road-tabs details:nth-child(2)>summary { grid-column:span 2 }
+  #truck .wwtruck-thumbnail>img { width:100%; height:50px }
+  #truck .wwtruck-thumbnail>span { min-height:2.6em; margin-top:3px; font:500 11px/1.3 var(--font-body); text-align:center }
+  #truck .wwtruck-thumbnail-strip { scrollbar-width:thin; scrollbar-color:var(--ww-soft) var(--ink-2) }
+  #main #radio .radio-mosaic { grid-template-columns:minmax(0,1fr) }
+}
+
+/* 특징 칩: 크기 한도 때문에 항목에 클래스를 붙이지 않아 홈페이지의 값을 여기서 준다. */
+body #npc .ww-npc-traits>li { display:block; max-width:100%; margin:0; padding:4px 10px; border-radius:3px; background:color-mix(in srgb, var(--paper) 8%, transparent); color:var(--muted); font:500 13px/1.5 var(--font-body); word-break:keep-all }
+@property --ww-sp { syntax:"<number>"; inherits:true; initial-value:0 }
+@property --ww-sp-lag { syntax:"<number>"; inherits:false; initial-value:0 }
+@property --ww-past { syntax:"<number>"; inherits:true; initial-value:0 }
+@property --ww-top-show { syntax:"<number>"; inherits:true; initial-value:0 }
+@keyframes ww-sp-track { from { --ww-sp:0 } to { --ww-sp:10000 } }
+@keyframes ww-past-top { from { --ww-past:0 } to { --ww-past:1 } }
+#top .ww-top {
+  position:fixed; inset: auto 18px 72px auto; z-index:45; width:48px; height:48px;
+  pointer-events:none;
+}
+@media(max-width:720px) { #top .ww-top { inset: auto 18px 102px auto } }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+#top .ww-top>svg {
+  display:block; width:100%; height:100%; overflow:visible; pointer-events:none;
+  filter:drop-shadow(0 6px 16px rgba(0,0,0,.55));
+  transition:transform .18s ease, filter .18s ease;
+}
+#top .ww-top>svg>path { cursor:pointer; pointer-events:auto }
+@media(hover:hover) and (pointer:fine) {
+  #top .ww-top:hover>svg { filter:drop-shadow(0 10px 20px rgba(0,0,0,.72)) brightness(1.08) }
+  #top .ww-top:hover>svg { transform:translateY(-3px) }
+}
+#top .ww-top:active>svg { transform:translateY(3px) }
+@supports (animation-timeline:scroll()) and (transition-behavior:allow-discrete) {
+  #top .ww-top {
+    animation:ww-sp-track linear both, ww-past-top linear both;
+    animation-timeline:scroll(root), scroll(root);
+    animation-range:0% 100%, 260px 261px;
+  }
+  #top .ww-top>svg {
+    --ww-sp-lag:var(--ww-sp);
+    transition:--ww-sp-lag .05s linear 1.5s, transform .18s ease, filter .18s ease;
+    --ww-top-show:clamp(0, calc(var(--ww-past) * abs(var(--ww-sp) - var(--ww-sp-lag)) * 1000), 1);
+  }
+  #top .ww-top>svg>path {
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .35s ease, translate .35s ease, visibility .35s ease;
+    transition-behavior:allow-discrete;
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    #top .ww-top>svg>path { translate:0 12px }
+  }
+  @container style(--ww-top-show: 1) {
+    #top .ww-top>svg>path {
+      opacity:1; visibility:visible; pointer-events:auto; translate:0 0;
+      transition:opacity .18s ease-out, translate .18s ease-out, visibility 0s;
+      transition-behavior:allow-discrete;
+    }
+  }
+  @media(hover:hover) and (pointer:fine) {
+    @container style(--ww-past: 1) {
+      #top .ww-top:hover>svg>path { opacity:1; visibility:visible; pointer-events:auto; translate:0 0 }
+    }
+  }
+}
+#top .ww-top-sign { fill:var(--ink); stroke:var(--paper); stroke-width:4px; stroke-linejoin:round }
+#top .ww-top-sign+.ww-top-crown { fill:var(--wade) }
+#top .ww-top-arrow { fill:var(--paper) }
+@media(min-width:901px) { .ww-na,.ww-nj { display:none!important } }
+/* 홈페이지에서는 재생기용 CSS가 주는 값이다. */
+body #radio .memo-item>.sq-sub::before { background-size:18px 2px; background-repeat:no-repeat }
+
+/* A label focuses its chapter's button without navigating the sandboxed document. */
+#top .ww-jump {
+  display:block; position:absolute; inset:0 auto auto 0; width:1px;
+  height:max(1px,calc(100svh - var(--site-header-height) - 13px));
+  min-height:0; margin:0; padding:0; border:0; opacity:0; pointer-events:none;
+}
+#top #radio .ww-jump { height:min(100%,calc(100svh - var(--site-header-height) - 13px)) }
+#top>#jump-top { height:100svh }
+#top label[for^="jump-"] { cursor:pointer; text-decoration:none }
+#top .ww-site-header>.chapter-nav>label {
+  display:inline-flex; align-items:center; gap:7px; margin:0;
+  font:var(--ww-header-type); font-family:var(--font-label);
+  white-space:nowrap; color:var(--muted); border-bottom:3px solid transparent;
+}
+#top .ww-site-header>.chapter-nav>label small { font:400 10px/1.5 var(--font-label); color:var(--brass) }
+#top .ww-site-header>.chapter-nav>label:is(:hover,:active) { background:rgba(241,221,189,.053); color:var(--paper) }
+#top footer .footer-inner { justify-content:space-between }
+#top footer .footer-labels { width:100%; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 16px }
+#world:has(#q0[open]) #p0>.ww-place-selector,
+#world:has(#q1[open]) #p1>.ww-place-selector,
+#world:has(#q2[open]) #p2>.ww-place-selector,
+#world:has(#q3[open]) #p3>.ww-place-selector,
+#world:has(#q4[open]) #p4>.ww-place-selector,
+#world:has(#q5[open]) #p5>.ww-place-selector {
+  border-color:var(--stamp); box-shadow:inset 3px 0 var(--wade);
+}
+#guide:has(#h5[open]) #g5>summary,
+#guide:has(#h7[open]) #g7>summary,
+#guide:has(#h8[open]) #g8>summary {
+  border-inline-start-color:var(--wade); background:var(--paper); color:var(--ink);
+}
+
+/* Original profile icons without host-relative fragment references. */
+#top svg:is(.s0,.s1,.s2) { fill:none; stroke:currentColor; stroke-width:1.7 }
+#top svg.s0 path { d:path("M4.4 12.6 10 6.8l5.6 5.8M4.4 16.2h11.2") }
+#top svg.s1 path { d:path("M11.6 10.2H4.2M6.6 10.2v2.8M9.4 10.2v2.8") }
+#top svg.s1 circle { cx:14.2px; cy:10.2px; r:2.6px }
+#top svg.s2 path { d:path("M3 7.2h8.2v5.4H3zM11.2 9.2h3.1l2.9 3.2v.2h-6z") }
+#top svg.s2 circle { cx:6.4px; cy:14.8px; r:1.6px }
+#top svg.s2 circle + circle { cx:14px }
+
+/* NODY portrait crops use the same values as the profile markup. */
+#npc #ww-npc-s0, #npc .ww-npc-catalog-card:nth-child(1) { --ww-npc-photo-x:43.5%; --ww-npc-photo-y:26% }
+#npc #ww-npc-s1, #npc .ww-npc-catalog-card:nth-child(2) { --ww-npc-photo-x:51.5%; --ww-npc-photo-y:23% }
+#npc #ww-npc-s2, #npc .ww-npc-catalog-card:nth-child(3) { --ww-npc-photo-x:48.5%; --ww-npc-photo-y:16% }
+#npc #ww-npc-s3, #npc .ww-npc-catalog-card:nth-child(4) { --ww-npc-photo-x:50.5%; --ww-npc-photo-y:16% }
+#npc #ww-npc-s4, #npc .ww-npc-catalog-card:nth-child(5) { --ww-npc-photo-x:50%; --ww-npc-photo-y:29% }
+#npc #ww-npc-s5, #npc .ww-npc-catalog-card:nth-child(6) { --ww-npc-photo-x:53%; --ww-npc-photo-y:28% }
+#npc #ww-npc-s6, #npc .ww-npc-catalog-card:nth-child(7) { --ww-npc-photo-x:53%; --ww-npc-photo-y:28.5% }
+#npc #ww-npc-s7, #npc .ww-npc-catalog-card:nth-child(8) { --ww-npc-photo-x:47%; --ww-npc-photo-y:25% }
+#npc #ww-npc-s8, #npc .ww-npc-catalog-card:nth-child(9) { --ww-npc-photo-x:52%; --ww-npc-photo-y:31.5% }
+#npc #ww-npc-s9, #npc .ww-npc-catalog-card:nth-child(10) { --ww-npc-photo-x:44.5%; --ww-npc-photo-y:34.5% }
+#npc .ww-npc-catalog-thumb .ww-npc-thumb-frame > img { object-position:var(--ww-npc-photo-x) var(--ww-npc-photo-y) }
+#top #intro .ww-intro-flip.wyatt .tp-name strong { font-family:'Permanent Marker',cursive }
+#top #intro .ww-intro-flip.wade .tp-name strong { font-family:'Shadows Into Light',cursive }
+
+/* 노디 HTML은 용량 때문에 aria-label을 싣지 않으므로 형제 이름을 여기서 채운다. */
+body #main .panel .profile-person-row.wyatt > .profile-person-icon::after { content:"와이어트" }
+body #main .panel .profile-person-row.wade > .profile-person-icon::after { content:"웨이드" }
+/* The menu labels answer the pointer like the links of the web page. */
+#top .chapter-nav>label>* { transition:translate .158s ease }
+@media (hover:hover) and (pointer:fine) {
+  #top .chapter-nav>label:hover>.r-nav-label { translate:0 -3px }
+  #top .chapter-nav>label:hover>small { translate:-4px 0 }
+}
+#top .chapter-nav>label:active { translate:0 3px }
+
+/* 노디 모션: 홈페이지에서 스크립트로 찍던 이름과 번호를 CSS만으로 옮긴다. */
+@keyframes ww-nd-stamp { from { opacity:0; scale:2.1; rotate:-7deg } 12% { opacity:1; scale:2.1; rotate:-7deg; animation-timing-function:cubic-bezier(.601,.002,.901,.503) } 62% { scale:.94; rotate:0deg } 82% { scale:1.03 } to { opacity:1; scale:1; rotate:0deg } }
+@keyframes ww-nd-push { from { translate:-48px 0; opacity:0 } 40% { translate:-48px 0; opacity:.2 } to { translate:0 0; opacity:1 } }
+#top #intro-title :is(.poster-twins>*,strong) { display:inline-block; animation:ww-nd-stamp .28s linear .16s both }
+#top #intro-title .poster-twins>em { animation-delay:.26s }
+#top #intro-title .poster-twins>em~span { animation-delay:.36s }
+#top #intro #intro-title>strong { animation-delay:.5s }
+body #npc .ww-npc-catalog-card p.ww-npc-english { transform-origin:0 60%; animation:ww-nd-stamp .237s linear both }
+@supports (animation-timeline:view()) {
+  #top main .ww-section-title[data-chapter]::before { animation:ww-nd-stamp linear both; animation-timeline:view(); animation-range:entry 100% cover 34% }
+  #top main .ww-section-head>.head-desc { animation:ww-nd-push linear both; animation-timeline:view(); animation-range:entry 60% cover 30% }
+}

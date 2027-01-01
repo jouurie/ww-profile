@@ -1,0 +1,422 @@
+<!doctype html>
+<!-- 캐릭터, 글, 페이지 구성 © rie.nz. 무단 사용 금지
+     © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+     이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. --><html lang="ko"><head><meta charset="utf-8"><meta name="copyright" content="© rie.nz. 이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다." data-notice><meta name="dcterms.rights" content="© rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice." data-notice><script type="application/ld+json" data-notice>{"@context":"https://schema.org","@type":"WebPage","copyrightHolder":{"@type":"Organization","name":"rie.nz"},"copyrightNotice":"© rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice. 이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다."}</script><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qt0TW7SBYWylX/R5r6ma9eOknLnnKsgq7VaZ8K4xqKk=' 'sha256-+VH94xGPRho2T/935Cu8Ae2p4l7jU7gHKGujwQfujzw=' 'sha256-zr9wQbQDeJ1R15xKrLElVOTZUHZXvlsIj5LCMMkozrc='; style-src 'unsafe-inline'; img-src 'self' data: https://cdn.imgchest.com; font-src 'self' https://cdn.jsdelivr.net; connect-src 'none'; base-uri 'none'; form-action 'none'"><script data-page-guard>/* No right-click menu, text dragging or image dragging. Copy buttons and text fields keep working. */
+(() => {
+  'use strict';
+  const mark = '6112a768';
+  const field = 'textarea, [contenteditable=""], [contenteditable="true"], input:not([type="range"], [type="checkbox"], [type="radio"], [type="button"], [type="submit"])';
+  for (const type of ['contextmenu', 'selectstart', 'dragstart']) {
+    addEventListener(type, event => {
+      const target = event.target?.nodeType === 1 ? event.target : event.target?.parentElement;
+      if (target?.closest(field) || (type === 'dragstart' && target?.closest('[draggable="true"]'))) return;
+      event.preventDefault();
+    }, { capture: true });
+  }
+  const rules = 'img, a { -webkit-user-drag: none; -webkit-touch-callout: none; } @media (hover: none) { html { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } textarea, input { -webkit-user-select: text; user-select: text; } }';
+  try {
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(rules);
+    document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+  } catch {
+    const style = document.createElement('style');
+    style.textContent = rules;
+    document.head.append(style);
+  }
+  if (window.top !== window) return;
+  const settle = () => {
+    for (const part of document.querySelectorAll('section, article, header, footer, nav, figure, dialog')) if (!part.dataset.r) part.dataset.r = mark;
+  };
+  let timer = 0;
+  const later = () => { clearTimeout(timer); timer = setTimeout(settle, 400); };
+  const start = () => { settle(); new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); };
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', start) : start();
+})();
+</script><title>자율 도입부 미리보기</title><style>html,body{margin:0;padding:0;background:transparent}#root{display:flow-root}</style><link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2210-2@1.0/Tenada.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2502-1@1.0/MarinesRegular.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/2502-1@1.0/MarinesBold.woff2"><link rel="preload" as="font" type="font/woff" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/paybooc-Medium.woff"><link rel="preload" as="font" type="font/woff" crossorigin href="https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/paybooc-Bold.woff"></head><body><div id="root"></div><script>
+(() => {
+  'use strict';
+  const Fragment = Symbol('preview fragment');
+  const svg = 'http://www.w3.org/2000/svg';
+  const attrMap = { className: 'class', htmlFor: 'for', tabIndex: 'tabindex', strokeWidth: 'stroke-width',
+    strokeLinecap: 'stroke-linecap', strokeLinejoin: 'stroke-linejoin', strokeDasharray: 'stroke-dasharray',
+    strokeDashoffset: 'stroke-dashoffset', strokeMiterlimit: 'stroke-miterlimit', fillRule: 'fill-rule', clipRule: 'clip-rule',
+    stopColor: 'stop-color', stopOpacity: 'stop-opacity', fillOpacity: 'fill-opacity', strokeOpacity: 'stroke-opacity',
+    fontSize: 'font-size', fontWeight: 'font-weight', textAnchor: 'text-anchor', dominantBaseline: 'dominant-baseline',
+    maxLength: 'maxlength', minLength: 'minlength', readOnly: 'readonly', autoComplete: 'autocomplete' };
+  const svgPresentation = new Set(['clipPath', 'colorInterpolationFilters', 'pointerEvents', 'vectorEffect']);
+  const unitless = new Set(['animationIterationCount', 'aspectRatio', 'columnCount', 'fillOpacity', 'flex',
+    'flexGrow', 'flexShrink', 'fontWeight', 'gridColumn', 'gridRow', 'lineHeight', 'opacity', 'order',
+    'scale', 'strokeOpacity', 'strokeWidth', 'tabSize', 'zIndex', 'zoom']);
+  const booleanAttrs = new Set(['checked', 'disabled', 'hidden', 'multiple', 'open', 'readOnly', 'required',
+    'selected', 'inert', 'muted', 'loop', 'autoPlay', 'noValidate', 'controls']);
+  let component = null;
+
+  function createElement(type, props, ...children) {
+    const next = { ...props };
+    if (children.length) next.children = children.length === 1 ? children[0] : children;
+    const key = next.key == null ? null : String(next.key);
+    delete next.key;
+    return { type, key, props: next };
+  }
+
+  function list(value, out = [], group = '') {
+    const values = Array.isArray(value) ? value : [value];
+    values.forEach((child, index) => {
+      if (Array.isArray(child)) list(child, out, group + index + '/');
+      else if (child !== null && child !== undefined && child !== '' && typeof child !== 'boolean') {
+        const node = typeof child === 'object' ? child : { type: null, key: null, props: { text: String(child) } };
+        out.push({ ...node, slot: group + (node.key === null ? index : '#' + node.key) });
+      }
+    });
+    return out;
+  }
+
+  function schedule(root) {
+    if (root.scheduled || root.dead) return;
+    root.scheduled = true;
+    queueMicrotask(() => {
+      root.scheduled = false;
+      if (!root.dead) commit(root);
+    });
+  }
+
+  function hook() {
+    if (!component) throw new Error('Preview hook must be called while rendering a component');
+    const frame = component;
+    const index = frame.cursor++;
+    return [frame, frame.hooks[index] ??= {}];
+  }
+
+  function useState(initial) {
+    const [frame, slot] = hook();
+    if (!slot.set) {
+      slot.value = typeof initial === 'function' ? initial() : initial;
+      slot.set = update => {
+        if (frame.dead) return;
+        const value = typeof update === 'function' ? update(slot.value) : update;
+        if (!Object.is(slot.value, value)) { slot.value = value; schedule(frame.root); }
+      };
+    }
+    return [slot.value, slot.set];
+  }
+
+  function useRef(value) {
+    const [, slot] = hook();
+    return slot.ref ??= { current: value };
+  }
+
+  function sameDeps(a, b) {
+    return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v, i) => Object.is(v, b[i]));
+  }
+
+  function useMemo(factory, deps) {
+    const [, slot] = hook();
+    if (!slot.ready || !sameDeps(slot.deps, deps)) {
+      slot.value = factory();
+      slot.deps = deps;
+      slot.ready = true;
+    }
+    return slot.value;
+  }
+
+  function useEffect(effect, deps) {
+    const [frame, slot] = hook();
+    if (slot.ready && sameDeps(slot.deps, deps)) return;
+    slot.ready = true;
+    slot.deps = deps;
+    frame.root.effects.push(() => {
+      if (frame.dead) return;
+      slot.cleanup?.();
+      const result = effect();
+      slot.cleanup = typeof result === 'function' ? result : null;
+    });
+  }
+
+  function setRef(ref, value) {
+    if (typeof ref === 'function') ref(value);
+    else if (ref) ref.current = value;
+  }
+
+  function setStyle(node, old, value) {
+    const before = old || {};
+    const after = value || {};
+    for (const name of new Set([...Object.keys(before), ...Object.keys(after)])) {
+      if (Object.is(before[name], after[name])) continue;
+      let next = after[name];
+      const custom = name.startsWith('--');
+      if (next == null || typeof next === 'boolean') next = '';
+      if (typeof next === 'number' && next && !custom && !unitless.has(name)) next += 'px';
+      if (custom || name.includes('-')) node.style.setProperty(name, String(next));
+      else node.style[name] = next;
+    }
+  }
+
+  function eventName(node, key) {
+    const capture = key.endsWith('Capture') && key !== 'onGotPointerCapture' && key !== 'onLostPointerCapture';
+    const name = key.slice(2, capture ? -7 : undefined);
+    if (name === 'Change' && (node.tagName === 'TEXTAREA' || (node.tagName === 'INPUT' && !['checkbox', 'radio', 'file'].includes(node.type)))) return ['input', capture];
+    if (name === 'Focus' || name === 'Blur') return [name === 'Focus' ? 'focusin' : 'focusout', capture];
+    return [name === 'DoubleClick' ? 'dblclick' : name.toLowerCase(), capture];
+  }
+
+  function patchProps(instance, next) {
+    const node = instance.start;
+    const before = instance.props || {};
+    const keys = [...new Set([...Object.keys(before), ...Object.keys(next)])];
+    keys.sort((a, b) => (a.startsWith('on') ? 1 : 0) - (b.startsWith('on') ? 1 : 0));
+    for (const key of keys) {
+      if (key === 'children' || key === 'ref' || key === 'value' || key === 'checked') continue;
+      const old = before[key], value = next[key];
+      if (Object.is(old, value)) continue;
+      if (key === 'style') { setStyle(node, old, value); continue; }
+      if (key.startsWith('on')) {
+        const [type, capture] = eventName(node, key);
+        const bound = instance.listeners.get(key);
+        if (bound) node.removeEventListener(bound[0], bound[2], bound[1]);
+        if (typeof value === 'function') {
+          node.addEventListener(type, value, capture);
+          instance.listeners.set(key, [type, capture, value]);
+        } else instance.listeners.delete(key);
+        continue;
+      }
+      if (key === 'defaultValue' || key === 'defaultChecked') {
+        if (value != null) node[key] = value;
+        continue;
+      }
+      if (key === 'autoFocus') { if (value) instance.root.effects.push(() => node.focus()); continue; }
+      const name = attrMap[key] || (instance.svg && svgPresentation.has(key) ? key.replace(/[A-Z]/g, char => '-' + char.toLowerCase()) : key);
+      if (booleanAttrs.has(key)) {
+        node.toggleAttribute(name, Boolean(value));
+      } else if (value == null || (typeof value === 'boolean' && !name.startsWith('aria-') && !name.startsWith('data-') && !['contentEditable', 'draggable', 'spellCheck'].includes(name))) {
+        node.removeAttribute(name);
+      } else {
+        node.setAttribute(name, String(value));
+      }
+    }
+    instance.props = next;
+    if (before.ref !== next.ref) {
+      setRef(before.ref, null);
+      instance.root.refs.push(() => setRef(next.ref, node));
+    }
+  }
+
+  function mount(parent, node, anchor, root, inSvg) {
+    const instance = { type: node.type, slot: node.slot, root, kids: [], props: {}, hooks: [] };
+    if (node.type === null) {
+      instance.start = instance.end = document.createTextNode(node.props.text);
+    } else if (typeof node.type === 'string') {
+      instance.svg = node.type === 'svg' || inSvg;
+      instance.start = instance.end = instance.svg ? document.createElementNS(svg, node.type) : document.createElement(node.type);
+      instance.listeners = new Map();
+    } else {
+      instance.start = document.createComment('');
+      instance.end = document.createComment('');
+      instance.svg = inSvg;
+    }
+    parent.insertBefore(instance.start, anchor);
+    if (instance.end !== instance.start) parent.insertBefore(instance.end, anchor);
+    update(parent, instance, node);
+    return instance;
+  }
+
+  function update(parent, instance, node) {
+    if (instance.type === null) {
+      if (instance.start.nodeValue !== node.props.text) instance.start.nodeValue = node.props.text;
+    } else if (typeof instance.type === 'string') {
+      patchProps(instance, node.props);
+      instance.kids = reconcile(instance.start, instance.kids, list(node.props.children), null, instance.root, instance.svg && instance.type !== 'foreignObject');
+      if (node.props.value != null && instance.start.value !== String(node.props.value)) instance.start.value = node.props.value;
+      if (node.props.checked != null && instance.start.checked !== Boolean(node.props.checked)) instance.start.checked = Boolean(node.props.checked);
+    } else {
+      let children = node.props.children;
+      if (instance.type !== Fragment) {
+        const previous = component;
+        component = instance;
+        instance.cursor = 0;
+        try { children = instance.type(node.props); }
+        finally { component = previous; }
+      }
+      instance.kids = reconcile(parent, instance.kids, list(children), instance.end, instance.root, instance.svg);
+    }
+  }
+
+  function dispose(instance) {
+    instance.dead = true;
+    setRef(instance.props.ref, null);
+    for (const child of instance.kids) dispose(child);
+    for (const slot of instance.hooks) slot.cleanup?.();
+  }
+
+  function remove(instance) {
+    dispose(instance);
+    let node = instance.start;
+    for (;;) {
+      const next = node.nextSibling;
+      node.remove();
+      if (node === instance.end) return;
+      node = next;
+    }
+  }
+
+  function move(parent, instance, anchor) {
+    if (instance.start === anchor || instance.end.nextSibling === anchor) return;
+    let node = instance.start;
+    for (;;) {
+      const next = node.nextSibling;
+      if (typeof parent.moveBefore === 'function') parent.moveBefore(node, anchor);
+      else parent.insertBefore(node, anchor);
+      if (node === instance.end) return;
+      node = next;
+    }
+  }
+
+  function reconcile(parent, old, nodes, end, root, inSvg) {
+    const previous = old[0]?.start.previousSibling;
+    const available = new Map(old.map(instance => [instance.slot, instance]));
+    const children = nodes.map(node => {
+      const instance = available.get(node.slot);
+      if (!instance || instance.type !== node.type) return mount(parent, node, end, root, inSvg);
+      available.delete(node.slot);
+      update(parent, instance, node);
+      return instance;
+    });
+    for (const instance of available.values()) remove(instance);
+    if (old.length) {
+      let anchor = previous ? previous.nextSibling : parent.firstChild;
+      for (const instance of children) {
+        move(parent, instance, anchor);
+        anchor = instance.end.nextSibling;
+      }
+    }
+    return children;
+  }
+
+  function commit(root) {
+    root.refs = [];
+    root.effects = [];
+    root.children = reconcile(root.container, root.children, list(root.value), null, root, false);
+    for (const assign of root.refs) assign();
+    for (const flush of root.effects) flush();
+  }
+
+  function createRoot(container) {
+    const root = { container, children: [], effects: [], refs: [] };
+    container.replaceChildren();
+    return {
+      render(value) { root.value = value; commit(root); },
+      unmount() { root.dead = true; for (const child of root.children) remove(child); root.children = []; }
+    };
+  }
+
+  globalThis.PreviewDOM = { createElement, createRoot, Fragment, useState, useEffect, useRef, useMemo };
+})();
+
+
+</script><script>const {useState}=PreviewDOM;
+function RhodesIntroGuide() {
+  const [a, b] = useState(false);
+  const [c, d] = useState(null);
+  const [e, f] = useState(false);
+  const g = "자유 도입부를 생성합니다.";
+  const h = () => {
+    const z = typeof sendMessage === "function" ? sendMessage : typeof globalThis !== "undefined" && typeof globalThis.sendMessage === "function" ? globalThis.sendMessage : typeof sendToAI === "function" ? sendToAI : typeof globalThis !== "undefined" && typeof globalThis.sendToAI === "function" ? globalThis.sendToAI : null;
+    if (z) {
+      z(g);
+      b(true);
+    }
+  };
+  const i = "#36ece0";
+  const j = "#ff473d";
+  const k = "#ffdb58";
+  const l = "#f4ece0";
+  const m = "#a6a19a";
+  const n = "#a6a19a";
+  const o = "#070708";
+  const p = "radial-gradient(circle at 18% 10%, rgba(244,236,224,0.13), transparent 24%), radial-gradient(circle at 78% 24%, rgba(242,53,42,0.24), transparent 28%), repeating-linear-gradient(95deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 7px), linear-gradient(180deg, #171618 0%, #0f0e0f 48%, #0f0e0f 100%)";
+  const q = "radial-gradient(circle at 20% 0%, rgba(54,236,224,0.12), transparent 34%), linear-gradient(180deg, rgba(9,18,17,0.94), rgba(7,7,8,0.98))";
+  const r = "inset 0 0 0 1px rgba(244,236,224,0.12), inset 0 0 28px rgba(0,0,0,0.88), 0 1px 0 rgba(244,236,224,0.12)";
+  const s = "inset 0 1px 0 rgba(244,236,224,0.18), inset 0 -12px 22px rgba(0,0,0,0.48), 0 0 0 1px rgba(0,0,0,0.65)";
+  const t = '"Mujeokhaebeong", "MapoGeumbitnaru", "Gowun Batang", "Noto Serif KR", serif';
+  const u = '"PayboocFont", "MapoGeumbitnaru", "Noto Sans KR", system-ui, sans-serif';
+  const v = "system-ui, sans-serif";
+  const w = (active, tone) => ({ display: "grid", gridTemplateColumns: "24px minmax(0, 1fr)", columnGap: "8px", alignItems: "start", padding: "3px 4px", borderRadius: "5px", background: active ? tone === "cyan" ? "rgba(54,236,224,0.07)" : tone === "yellow" ? "rgba(255,219,88,0.07)" : "rgba(255,71,61,0.06)" : "transparent", boxShadow: active ? tone === "cyan" ? `inset 0 0 12px ${i}14` : tone === "yellow" ? `inset 0 0 12px ${k}12` : `inset 0 0 12px ${j}12` : "none", transition: "all 40ms linear", cursor: "default" });
+  const x = (background, active = false) => ({ display: "inline-flex", alignItems: "center", justifyContent: "center", alignSelf: "start", width: "24px", height: "13px", marginTop: "2px", borderRadius: "3px", background, color: o, fontSize: "8px", fontWeight: 800, lineHeight: 1, whiteSpace: "nowrap", boxShadow: active ? `0 0 7px ${background}77` : "none", transform: active ? "translateY(-1px)" : "translateY(0)", transition: "all 40ms linear" });
+  const y = (color = "#d7c8ac", active = false) => ({ minWidth: 0, color: active ? "#f4ece0" : color, whiteSpace: "normal", wordBreak: "keep-all", overflowWrap: "break-word", lineHeight: 1.48, textShadow: active ? `0 0 6px ${i}22` : "none", transition: "color 40ms linear, text-shadow 40ms linear" });
+  return /* @__PURE__ */ PreviewDOM.createElement("div", { style: { width: "100vw", maxWidth: "100vw", marginLeft: "calc(50% - 50vw)", marginRight: "calc(50% - 50vw)", display: "flex", justifyContent: "center", alignItems: "flex-start", textAlign: "left", boxSizing: "border-box", paddingBottom: "18px", overflow: "visible" } }, /* @__PURE__ */ PreviewDOM.createElement("div", { className: "rhodes-intro-shell", style: { display: "block", width: "calc(100% - 20px)", maxWidth: "558px", margin: "16px auto", background: p, padding: "28px 8px 8px", borderRadius: "24px 24px 18px 18px", border: `1px solid ${n}66`, boxShadow: "0 0 8px rgba(54,236,224,0.04), inset 0 1px 2px rgba(255,236,180,0.16), inset 0 -5px 12px rgba(0,0,0,0.2)", fontFamily: u, fontWeight: 300, position: "relative", color: l, transition: "all 0.3s ease" } }, /* @__PURE__ */ PreviewDOM.createElement("style", null, `
+          @font-face {
+          font-family: 'Taenada';
+          src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2210-2@1.0/Tenada.woff2') format('woff2');
+          font-weight: normal;
+          font-display: swap;
+        }
+          @font-face {
+          font-family: 'Mujeokhaebeong';
+          src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2502-1@1.0/MarinesRegular.woff2') format('woff2');
+          font-weight: 400;
+          font-display: swap;
+        }
+          @font-face {
+          font-family: 'Mujeokhaebeong';
+          src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2502-1@1.0/MarinesBold.woff2') format('woff2');
+          font-weight: 700;
+          font-display: swap;
+        }
+          
+          
+          
+          
+          
+          
+          
+          
+          @font-face {
+          font-family: 'PayboocFont';
+          src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/paybooc-Medium.woff') format('woff');
+          font-weight: 300;
+          font-display: swap;
+          size-adjust: 88%;
+        }
+          @font-face {
+          font-family: 'PayboocFont';
+          src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_20-07@1.0/paybooc-Bold.woff') format('woff');
+          font-weight: 700;
+          font-display: swap;
+          size-adjust: 88%;
+        }
+          @keyframes rhodes-ready-pulse {
+            0%, 100% {
+              opacity: 0.78;
+              box-shadow: inset 0 0 16px ${j}12, ${s};
+              text-shadow: 0 0 4px ${j}66;
+            }
+            34% {
+              opacity: 0.92;
+              box-shadow: inset 0 0 17px ${j}18, 0 0 7px ${j}33, ${s};
+              text-shadow: 0 0 6px ${j}88;
+            }
+            57% {
+              opacity: 0.68;
+              box-shadow: inset 0 0 14px ${j}10, ${s};
+              text-shadow: 0 0 3px ${j}44;
+            }
+            76% {
+              opacity: 0.98;
+              box-shadow: inset 0 0 18px ${j}20, 0 0 10px ${j}44, ${s};
+              text-shadow: 0 0 7px ${j}aa, 0 0 12px ${j}55;
+            }
+          }
+        
+.rhodes-intro-shell .rhodes-intro-body { border-radius:5px !important; border-color:rgba(183,135,61,.28) !important; box-shadow:none !important; padding:12px !important; }
+.rhodes-intro-shell .rhodes-intro-ready { border-radius:5px !important; border-width:1px !important; border-color:color-mix(in srgb,currentColor 28%,transparent) !important; background:color-mix(in srgb,currentColor 3.5%,transparent) !important; box-shadow:none !important; }
+.rhodes-intro-shell .rhodes-intro-copy { row-gap:6px !important; }
+.rhodes-intro-shell .rhodes-intro-copy > div { border-radius:5px !important; padding:7px 8px !important; box-shadow:none !important; }
+.rhodes-intro-shell .rhodes-intro-copy > div:nth-child(1) { border:1px solid rgba(54,236,224,.28); background:rgba(54,236,224,.035) !important; }
+.rhodes-intro-shell .rhodes-intro-copy > div:nth-child(2) { border:1px solid rgba(255,219,88,.28); background:rgba(255,219,88,.035) !important; }
+.rhodes-intro-shell .rhodes-intro-copy > div:nth-child(3) { border:1px solid rgba(255,71,61,.28); background:rgba(255,71,61,.035) !important; }
+.rhodes-intro-shell .rhodes-intro-start { border:1px solid rgba(54,236,224,.45) !important; border-radius:5px !important; background:rgba(54,236,224,.07) !important; box-shadow:none !important; text-shadow:none !important; transform:none !important; }
+.rhodes-intro-shell .rhodes-intro-start:hover { border-color:#36ece0 !important; background:rgba(54,236,224,.13) !important; }
+`), /* @__PURE__ */ PreviewDOM.createElement("div", { style: { position: "absolute", left: "30px", right: "30px", bottom: "-7px", height: "13px", background: "rgba(0,0,0,0.6)", filter: "blur(7px)", borderRadius: "999px", pointerEvents: "none" } }), /* @__PURE__ */ PreviewDOM.createElement("div", { style: { position: "absolute", top: "6px", left: "48px", right: "48px", height: "14px", borderRadius: "12px", background: "linear-gradient(90deg, rgba(54,236,224,0.05), rgba(255,219,88,0.13), rgba(255,71,61,0.07))", border: `1px solid ${n}44`, boxShadow: `inset 0 0 10px rgba(0,0,0,0.65), 0 0 10px ${i}22` } }), /* @__PURE__ */ PreviewDOM.createElement("div", { style: { position: "absolute", top: "14px", left: "50%", transform: "translate(-50%, -50%)", color: "#2a1508", fontFamily: v, fontSize: "8px", fontWeight: 900, letterSpacing: "1.1px", lineHeight: 1, WebkitTextStroke: "0.25px rgba(35,16,6,0.78)", textShadow: "0 1px 0 rgba(255,222,150,0.14), 0 -1px 0 rgba(0,0,0,0.62)", filter: "drop-shadow(0 1px 0 rgba(255,226,158,0.08))", whiteSpace: "nowrap" } }, "THE BEAST / ROUTE START"), /* @__PURE__ */ PreviewDOM.createElement("div", { className: "rhodes-intro-body", style: { borderRadius: "14px", background: q, border: `1px solid ${n}55`, boxShadow: r, padding: "13px", position: "relative", overflow: "hidden" } }, /* @__PURE__ */ PreviewDOM.createElement("div", { style: { display: "grid", gridTemplateColumns: "1fr auto", gap: "10px", alignItems: "start", borderBottom: `1px solid ${n}44`, paddingBottom: "10px", marginBottom: "10px" } }, /* @__PURE__ */ PreviewDOM.createElement("div", { style: { minWidth: 0 } }, /* @__PURE__ */ PreviewDOM.createElement("div", { style: { fontFamily: '"Taenada", system-ui, sans-serif', color: l, fontSize: "19px", lineHeight: 1.15, fontWeight: 900, textShadow: "none", wordBreak: "keep-all" } }, "첫 장면이 비어 있나요?"), /* @__PURE__ */ PreviewDOM.createElement("div", { style: { marginTop: "5px", fontSize: "10px", color: k, fontFamily: v, fontWeight: 800, letterSpacing: "0.7px", textShadow: "none" } }, "AUTO INTRO PAYLOAD")), /* @__PURE__ */ PreviewDOM.createElement("div", { className: "rhodes-intro-ready", style: { minWidth: "70px", padding: "6px 8px", borderRadius: "8px", border: `1px solid ${a ? i : j + "88"}`, background: "rgba(0,0,0,0.34)", boxShadow: a ? `inset 0 0 16px ${i}18, ${s}` : `inset 0 0 16px ${j}12, ${s}`, textAlign: "center", color: a ? i : j, fontSize: "10px", fontFamily: v, fontWeight: 900, lineHeight: 1.2, animation: a ? "none" : "rhodes-ready-pulse 3.8s ease-in-out infinite" } }, a ? "SENT" : "READY")), /* @__PURE__ */ PreviewDOM.createElement("div", { className: "rhodes-intro-copy", style: { display: "grid", rowGap: "3px", fontSize: "12px", lineHeight: 1.48, color: "#d7c8ac", wordBreak: "keep-all", overflowWrap: "break-word" } }, /* @__PURE__ */ PreviewDOM.createElement("div", { onMouseEnter: () => d("ai"), onMouseLeave: () => d(null), style: w(c === "ai", "cyan") }, /* @__PURE__ */ PreviewDOM.createElement("span", { style: x("#56b8af", c === "ai") }, "AI"), /* @__PURE__ */ PreviewDOM.createElement("span", { style: y("#d7c8ac", c === "ai") }, "버튼을 누르면 캐릭터 설정과 현재 페르소나를 바탕으로 자율 도입부를 생성합니다.")), /* @__PURE__ */ PreviewDOM.createElement("div", { onMouseEnter: () => d("you"), onMouseLeave: () => d(null), style: w(c === "you", "yellow") }, /* @__PURE__ */ PreviewDOM.createElement("span", { style: x("#c2a63d", c === "you") }, "YOU"), /* @__PURE__ */ PreviewDOM.createElement("span", { style: y("#c9b58e", c === "you") }, "자율적으로 상황을 입력해서 바로 시작해도 됩니다.")), /* @__PURE__ */ PreviewDOM.createElement("div", { onMouseEnter: () => d("no"), onMouseLeave: () => d(null), style: w(c === "no", "red") }, /* @__PURE__ */ PreviewDOM.createElement("span", { style: x("#b8473f", c === "no") }, "NO"), /* @__PURE__ */ PreviewDOM.createElement("span", { style: y("#b9aa8d", c === "no") }, "유저의 외형, 감정, 생각, 대답은 대신 쓰지 않고 캐릭터와 상황에 집중합니다."))), /* @__PURE__ */ PreviewDOM.createElement("button", { type: "button", className: "rhodes-intro-start", onClick: h, onMouseEnter: () => f(true), onMouseLeave: () => f(false), style: { marginTop: "12px", width: "60%", minWidth: "180px", maxWidth: "360px", display: "block", marginLeft: "auto", marginRight: "auto", minHeight: "40px", borderRadius: "10px", border: `2px solid ${e ? "#9ffcf5" : i}`, background: a ? "linear-gradient(180deg, rgba(54,236,224,0.23), rgba(7,28,27,0.84))" : e ? "linear-gradient(180deg, rgba(54,236,224,0.2), rgba(8,19,18,0.94))" : "linear-gradient(180deg, rgba(54,236,224,0.12), rgba(8,13,12,0.92))", boxShadow: a ? `0 0 0 2px rgba(0,0,0,0.72), inset 0 0 18px rgba(54,236,224,0.24), 0 0 20px ${i}66` : e ? `0 0 0 2px rgba(0,0,0,0.72), inset 0 0 22px rgba(54,236,224,0.24), 0 0 18px ${i}55` : `0 0 0 2px rgba(0,0,0,0.72), inset 0 0 16px rgba(54,236,224,0.18), 0 0 12px ${i}33`, color: "#eaffff", cursor: "pointer", fontFamily: t, fontSize: "14px", fontWeight: 700, letterSpacing: "0", whiteSpace: "nowrap", textShadow: `0 0 7px ${i}77`, transform: e ? "translateY(-2px)" : "translateY(0)", transition: "all 40ms linear" } }, "★ 자유 도입부 생성 ★"), /* @__PURE__ */ PreviewDOM.createElement("div", { style: { marginTop: "6px", textAlign: "center", color: "rgba(244,236,224,0.51)", fontFamily: u, fontSize: "9.5px", lineHeight: 1.35, wordBreak: "keep-all", overflowWrap: "break-word" } }, "도입부 생성은 종량제 옵션으로 생성하시는 것을 추천드립니다."))));
+}
+
+PreviewDOM.createRoot(document.getElementById("root")).render(PreviewDOM.createElement(RhodesIntroGuide,{}));
+</script></body></html>

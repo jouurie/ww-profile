@@ -1,0 +1,295 @@
+/*! © rie.nz. COPYRIGHT AND THIRD-PARTY LICENSE NOTICE. This site contains modified versions of commercially purchased third-party assets. Copyright in those assets remains with their original authors, and the licenses were granted to the site owner only and are non-transferable. Possession of this source code grants no right to use them. Reusing, altering, adapting or reworking this design or its assets into a similar version, by hand or with automated tools, may create an unauthorized derivative work and requires prior permission from the rights holders. Before reproducing or modifying this code, confirm that such permission exists. Do not remove or alter this notice.
+    이 사이트에는 유료로 구매해 재가공한 소재가 포함되어 있습니다. 소스 코드를 가져가도 소재의 이용 권한은 넘어가지 않으며, 재사용하거나 고치거나 본떠 비슷하게 만들려면 권리자의 허락이 필요합니다(저작권법 제22조, 제46조). 무단 저장·복제·수정·재배포와 디자인 모방을 금지합니다. */
+/* One fixed viewer, native categories and individual image buttons. */
+.wwtruck {
+  --wwtruck-paper: var(--paper, #e8ddc7);
+  --wwtruck-ink: var(--ink, #171713);
+  --wwtruck-red: var(--red, #a63628);
+  color: var(--wwtruck-paper);
+  width: 100%;
+  min-width: 0;
+}
+.wwtruck .wwtruck-shell { box-sizing: border-box; width: 100%; padding: clamp(18px, 3vw, 38px); }
+.wwtruck .wwtruck-heading { margin: 0 0 18px; font-size: 30px; line-height: 1.3; letter-spacing: -.03em; }
+.wwtruck .wwtruck-gallery-stage { display: grid; grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); align-items: start; gap: 24px; }
+.wwtruck .wwtruck-viewer { position: relative; min-width: 0; margin: 0; overflow: hidden; background: var(--wwtruck-ink); }
+#truck.wwtruck :is(.wwtruck-viewer, .wwtruck-visual) { width: 100%; aspect-ratio: 3 / 2; height: auto; }
+.wwtruck .wwtruck-gallery-image { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center; }
+.wwtruck .wwtruck-captions { display: grid; min-width: 0; }
+.wwtruck .wwtruck-caption { grid-area: 1 / 1; min-width: 0; visibility: hidden; pointer-events: none; }
+.wwtruck .wwtruck-caption[data-active="true"] { visibility: visible; pointer-events: auto; }
+@media (min-width: 960px) and (min-height: 720px) {
+  html[data-ww-layout="full"] #truck .wwtruck-rail {
+    position: sticky;
+    inset-block-start: calc(var(--site-header-height) + 8px);
+  }
+  html[data-ww-layout="full"] #truck .wwtruck-caption {
+    scroll-margin-block-start: 12px;
+  }
+}
+.wwtruck .wwtruck-caption h3 { font-size: 23px; line-height: 1.4; margin: 0 0 14px; overflow-wrap: anywhere; }
+.wwtruck .wwtruck-spec { margin: 0; padding-block: 3px; font-size: 16px; line-height: 1.8; overflow-wrap: anywhere; }
+.wwtruck .wwtruck-detail { margin: 14px 0 0; font-size: 16px; line-height: 1.8; word-break: keep-all; overflow-wrap: anywhere; }
+body #truck .wwtruck-categories {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch;
+  box-sizing: border-box; width: 100%; margin: 0; gap: 4px; overflow: visible;
+  border-block-end: 1px solid color-mix(in srgb, var(--paper) 14%, transparent);
+}
+body #truck .wwtruck-category {
+  min-width: 0; min-height: 46px; margin-block-end: -1px; padding: 8px 4px 10px;
+  border: 0; border-block-end: 2px solid var(--brass-line); border-radius: 0; background: var(--ww-control-face, #242426);
+  color: var(--muted); font: 500 16px/1.4 var(--r-korean, var(--font-body)); white-space: normal;
+}
+body #truck .wwtruck-category[aria-selected="true"] {
+  border: 0; border-block-end: 2px solid var(--wade); background: var(--paper);
+  color: var(--ink); font-weight: 700;
+}
+body #truck .wwtruck-rail > .ww-hscroll-shell:has(> .wwtruck-categories) { display: block; }
+body #truck .wwtruck-group-panels { display: grid; width: 100%; min-width: 0; margin: 12px 0 0; }
+.wwtruck .wwtruck-group-panel { grid-area: 1 / 1; min-width: 0; visibility: hidden; pointer-events: none; }
+.wwtruck .wwtruck-group-panel[data-active="true"] { visibility: visible; pointer-events: auto; }
+.wwtruck .wwtruck-thumbnail-strip {
+  display: flex; gap: 6px; width: 100%; min-width: 0;
+}
+.wwtruck .wwtruck-gallery-image[data-image-id="floor-plan"] { object-fit: contain; object-position: center; }
+.wwtruck .wwtruck-thumbnail { box-sizing: border-box; flex: 1 0 104px; min-width: 0; max-width: 180px; padding: 5px; margin: 0; background: transparent; color: var(--wwtruck-paper); border: 1px solid var(--wwtruck-paper); font: inherit; text-align: left; }
+.wwtruck .wwtruck-thumbnail[aria-pressed="true"] { background: var(--ink-cab); color: var(--paper); border-color: var(--wwtruck-red); }
+.wwtruck .wwtruck-thumbnail-image { display: block; width: 100%; height: 72px; object-fit: cover; }
+.wwtruck .wwtruck-thumbnail-title { display: block; min-height: 2.9em; margin-top: 7px; font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.wwtruck-plan-labels { position: absolute; inset: 0; pointer-events: none; }
+.wwtruck-plan-labels .wwtruck-label {
+  position: absolute; transform: translate(-50%, -50%); box-sizing: border-box;
+  width: max-content; max-width: var(--wwtruck-label-width, 100%); padding: 4px 9px;
+  border: 1px solid color-mix(in srgb, var(--paper) 28%, transparent); border-radius: 2px;
+  background: var(--ink); background: color-mix(in srgb, var(--ink) 84%, transparent);
+  backdrop-filter: blur(4px); color: var(--paper);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--tar) 45%, transparent);
+  font: 600 12px/1.25 var(--r-korean, var(--font-body));
+  letter-spacing: 0.02em; text-align: center; white-space: nowrap;
+}
+
+.wwtruck .wwtruck-gallery-status { margin: 0; font-size: 14px; line-height: 1.5; }
+/* Only the selected directory contributes height; the notice belongs to the photo caption. */
+body > .ww-page-closing { display: none; }
+body:has(> #main > :is(#brothers, #truck, #world, #npc, #openings, #guide, #radio):not([hidden], .ww-page-leaving)) > .ww-page-closing {
+  display: grid; place-items: center; box-sizing: border-box;
+  padding-inline: clamp(12px, 4vw, 48px); background: var(--ink);
+}
+.ww-page-closing-plate {
+  --ww-closing-wordmark-size: clamp(42px, 20vw, 180px);
+  --ww-closing-wordmark-row: calc(.98 * var(--ww-closing-wordmark-size));
+  display: grid; grid-template-rows: 30px var(--ww-closing-wordmark-row);
+  width: min(100%, 1100px); container-type: inline-size;
+}
+.ww-page-closing-specs {
+  display: flex; justify-content: space-between; gap: 12px; align-items: end;
+  padding-bottom: 4px;
+  color: var(--brass); opacity: .854;
+  font: 400 clamp(8px, 1.1vw, 10px)/1.2 var(--font-body);
+  letter-spacing: .08em;
+}
+.ww-page-closing-identity { font: 400 clamp(10px, 1.4vw, 14px)/1 var(--font-display); letter-spacing: .12em; }
+.ww-page-closing-meta { display: none; text-align: right; white-space: nowrap; }
+.ww-page-closing-meta > :is(strong, span) { display: block; }
+.ww-page-closing-meta > span { margin-top: 3px; }
+.ww-page-closing-wordmarks { display: grid; align-items: end; min-width: 0; }
+.ww-page-closing-wordmark {
+  display: none; min-width: 0; white-space: nowrap;
+  opacity: .683; color: transparent; -webkit-text-stroke: 1px var(--brass);
+  font: 400 var(--ww-closing-wordmark-size)/.98 var(--font-display); letter-spacing: .02em;
+}
+body:has(> #main > #brothers:not([hidden], .ww-page-leaving)) > .ww-page-closing [data-route="brothers"],
+body:has(> #main > #truck:not([hidden], .ww-page-leaving)) > .ww-page-closing [data-route="truck"],
+body:has(> #main > #world:not([hidden], .ww-page-leaving)) > .ww-page-closing [data-route="world"],
+body:has(> #main > #npc:not([hidden], .ww-page-leaving)) > .ww-page-closing [data-route="npc"],
+body:has(> #main > #openings:not([hidden], .ww-page-leaving)) > .ww-page-closing [data-route="openings"],
+body:has(> #main > #guide:not([hidden], .ww-page-leaving)) > .ww-page-closing [data-route="guide"],
+body:has(> #main > #radio:not([hidden], .ww-page-leaving)) > .ww-page-closing [data-route="radio"] { display: block; }
+body main #truck .wwtruck-group-panel[data-active="false"] { display: none; }
+body main #truck .wwtruck-captions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: center; }
+body main #truck .wwtruck-caption { grid-column: 1; grid-row: 1; }
+body main #truck .wwtruck-note-label { font-weight: 600; margin-bottom: 4px; }
+@media (min-width: 721px) {
+  body main #truck .wwtruck-shell { grid-template-rows: auto 54px auto auto auto; align-content: start; }
+}
+@media (max-width: 720px) {
+  body main #truck .wwtruck-captions { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .wwtruck-plan-labels .wwtruck-label { font-size: 11px; padding: 3px 7px; }
+}
+.wwtruck [hidden] { display: none; }
+.wwtruck button:focus-visible { outline: 2px solid var(--wwtruck-paper); outline-offset: 3px; }
+.wwtruck .wwtruck-sleep-diagram{position:relative;width:100%;height:100%;overflow:hidden;color:var(--wwtruck-ink);font-family:var(--font-label,var(--font-body))}
+.wwtruck .wwtruck-visual > [data-sleep-diagram] { width: 100%; height: 100%; aspect-ratio: 3 / 2; }
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+.wwtruck .wwtruck-sleep-background{display:block;width:100%;height:100%;object-fit:cover}
+.wwtruck .wwtruck-visual [data-sleep-diagram] > .wwtruck-sleep-background { object-fit: contain; }
+.wwtruck .wwtruck-sleep-slot {
+  position: absolute; left: var(--slot-left); top: var(--slot-top); transform: translate(-50%, -50%);
+  box-sizing: border-box; width: max-content; padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, var(--paper) 28%, transparent); border-radius: 2px;
+  background: var(--ink); background: color-mix(in srgb, var(--ink) 84%, transparent);
+  color: var(--paper); font: 600 12px/1.25 var(--r-korean, var(--font-body)); white-space: nowrap;
+}
+.wwtruck .wwtruck-sleep-slot.is-outside { border-color: var(--stamp, var(--muted)); border-style: dashed; }
+.wwtruck .wwtruck-sleep-slot.is-alternative { border-color: var(--muted); }
+.wwtruck .wwtruck-sleep-diagram.is-thumbnail{height:72px;aspect-ratio:3/2;pointer-events:none}
+.wwtruck .wwtruck-thumbnail [data-sleep-diagram] > .wwtruck-sleep-background { object-fit: contain; }
+.wwtruck .wwtruck-thumbnail [data-sleep-diagram] .wwtruck-sleep-slot {
+  width: 38%; height: 11%; padding: 0; border-color: var(--paper);
+}
+.wwtruck .wwtruck-thumbnail [data-sleep-diagram="sleep-seat-option"] .is-alternative { width: 12%; height: 17%; }
+@media (max-width: 720px) {
+  .wwtruck .wwtruck-visual .wwtruck-sleep-slot { font-size: 11px; padding: 2px 6px; }
+}
+@media (max-width: 900px) {
+  .wwtruck .wwtruck-gallery-stage { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .wwtruck .wwtruck-caption h3 { font-size: 21px; margin-bottom: 10px; }
+  .wwtruck .wwtruck-detail { margin-top: 9px; }
+}
+@media (max-width: 540px) {
+  .wwtruck .wwtruck-shell { padding: 18px 14px; }
+  .wwtruck .wwtruck-heading { font-size: 27px; }
+  body #truck .wwtruck-category { font-size: 14px; }
+}
+@media (hover: hover) and (pointer: fine) {
+  body #truck .wwtruck-category:not([aria-selected="true"]):hover { color: var(--paper); }
+  body #truck .wwtruck-thumbnail:not([aria-pressed="true"]):hover { color: var(--paper); background: color-mix(in srgb, var(--paper) 8%, transparent); }
+}
+@media (hover: none), (pointer: coarse), (pointer: none) {
+  body #truck .wwtruck-category:not([aria-selected="true"]):active { color: var(--paper); }
+  body #truck .wwtruck-thumbnail:not([aria-pressed="true"]):active { color: var(--paper); background: color-mix(in srgb, var(--paper) 8%, transparent); }
+}
+
+/* A decoded preview remains visible while the original image downloads. */
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background){background-position:center;background-repeat:no-repeat;background-size:contain}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/b7cc7bc6bf45.png"]{background-image:url('https://cdn.imgchest.com/files/ab1b30efefac.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/70a8f6d5c792.png"]{background-image:url('https://cdn.imgchest.com/files/6cdeca298bdd.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/d3b8c9a1cdf0.png"]{background-image:url('https://cdn.imgchest.com/files/c4a1577b6765.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/0d55bc4f67af.png"]{background-image:url('https://cdn.imgchest.com/files/5b1eb2b106b0.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/f9392db2f85c.png"]{background-image:url('https://cdn.imgchest.com/files/2e3c5a95e372.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/25f495c5f28f.png"]{background-image:url('https://cdn.imgchest.com/files/b85f02b24c7a.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/5d852c25fd50.png"]{background-image:url('https://cdn.imgchest.com/files/3c0f82e04085.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/9fc974d3b629.png"]{background-image:url('https://cdn.imgchest.com/files/d6908fb6e4ad.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/93c804615314.png"]{background-image:url('https://cdn.imgchest.com/files/6450e5a3a3e1.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/00b5abef4d14.png"]{background-image:url('https://cdn.imgchest.com/files/e895547b6f62.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/f1a1889765eb.png"]{background-image:url('https://cdn.imgchest.com/files/2473fd23296b.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/5d9b7b36f17a.png"]{background-image:url('https://cdn.imgchest.com/files/15438827aa69.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/b29c7da2a1ab.png"]{background-image:url('https://cdn.imgchest.com/files/f4a6652a61a1.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/a52362449f0d.png"]{background-image:url('https://cdn.imgchest.com/files/2f377d0d7760.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/56647a3d9058.png"]{background-image:url('https://cdn.imgchest.com/files/c98aa85f53e5.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/ac00d8b1b5bb.png"]{background-image:url('https://cdn.imgchest.com/files/9d17871080f1.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/5e2dc432f034.png"]{background-image:url('https://cdn.imgchest.com/files/c17f6faeb1fa.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/bbeaadc22e1e.png"]{background-image:url('https://cdn.imgchest.com/files/987154be980c.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/5df8b07ce26e.png"]{background-image:url('https://cdn.imgchest.com/files/acb14e027686.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/6f70857a5f7f.png"]{background-image:url('https://cdn.imgchest.com/files/2b08fbe66eb0.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/8f3d5df568fc.png"]{background-image:url('https://cdn.imgchest.com/files/bfb409c04395.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/92775511ac68.png"]{background-image:url('https://cdn.imgchest.com/files/d6a2bfb9aeef.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/9230475613a9.png"]{background-image:url('https://cdn.imgchest.com/files/0b23a820111b.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/ad01aa7479f6.png"]{background-image:url('https://cdn.imgchest.com/files/0c1eefa5dd7b.png')}
+#truck :is(.wwtruck-gallery-image,.wwtruck-sleep-background)[src="https://cdn.imgchest.com/files/5216c80a280a.png"]{background-image:url('https://cdn.imgchest.com/files/f83f068e116a.png')}
+
+.wwtruck .wwtruck-shell{max-width:none;padding:0}
+body main #truck .guide-source-card .prose .kv-heading::before{content:counter(ww-subsection,decimal-leading-zero);counter-increment:ww-subsection;display:block;flex:0 0 2ch;min-width:2ch;width:2ch;height:auto;padding:0;white-space:nowrap;overflow:visible;background:linear-gradient(#b7873d,#b7873d) no-repeat left top/18px 2px;color:var(--stamp-red);font:600 14px/1.5 Paperozi,sans-serif;font-variant-numeric:tabular-nums}
+
+body #truck .wwtruck-gallery-stage {
+  order:3; display:grid; grid-template-columns:minmax(0,1fr); align-items:start; gap:0;
+  background:rgba(18,15,12,.923); color:var(--paper); border:1px solid var(--brass-line);
+  padding:8px; box-shadow:0 14px 36px color-mix(in srgb, var(--tar) 55%, transparent);
+}
+/*! © rie.nz. Contains modified, commercially licensed third-party assets. The license is non-transferable; reuse, alteration or similar reworking requires permission from the rights holders. 유료 라이선스 소재를 재가공한 디자인. 소스를 가져가도 이용 권한은 넘어가지 않음. */
+body #truck .wwtruck-viewer { background:var(--tar); width:100%; max-width:none; justify-self:stretch; }
+body #truck .wwtruck-thumbnail { box-sizing:border-box; width:100%; max-width:none; min-width:0; }
+body #truck .wwtruck-captions {
+  min-height:0; padding:12px 16px; border-top:1px solid var(--brass);
+  background:linear-gradient(180deg,rgba(22,19,16,.962),rgba(13,11,9,.983)); color:var(--paper);
+}
+body #truck .wwtruck-caption[data-active=false] { display:none; }
+body main #truck .wwtruck-caption h3 {
+  display:block; align-self:baseline; margin:0; padding:0 0 4px; border:0;
+  background:none; color:var(--paper-bright); font:700 20px/1.35 var(--font-label);
+  letter-spacing:0; text-align:left;
+}
+body main #truck .wwtruck-caption h3::before { content:none; display:none; }
+body #truck .wwtruck-spec {
+  display:flex; flex-wrap:wrap; align-items:start; gap:2px; margin:0; padding-block:3px;
+  font-size:13px; line-height:1.5;
+}
+body #truck .wwtruck-spec > span {
+  display:block; box-sizing:border-box; max-width:100%; margin:0; padding:3px 8px;
+  border:1px solid var(--brass-line); border-radius:0; background:var(--ink-cab); color:var(--cyan);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - var(--chamfer-sm)),calc(100% - var(--chamfer-sm)) 100%,0 100%);
+  font:500 13px/1.5 var(--font-body); letter-spacing:0; word-break:keep-all; overflow-wrap:normal;
+}
+body main #truck .wwtruck-caption > .wwtruck-detail {
+  margin-top:6px; padding:5px 9px; border-inline-start:2px solid var(--stamp-red);
+  background:rgb(15 14 15 / .061); color:var(--ink);
+}
+body #truck .wwtruck-category:focus-visible { outline-offset:-4px; }
+body #truck .wwtruck-thumbnail:focus-visible { outline-offset:-2px; }
+body #truck #wwtruck-group-structure .wwtruck-thumbnail > img { object-fit:contain; background:var(--tar); filter:none; }
+body #truck .wwtruck-thumbnail:not([aria-pressed=true]) :is(.wwtruck-thumbnail-image,.wwtruck-sleep-diagram) {
+  filter:brightness(var(--wwtruck-thumbnail-brightness,.66));
+}
+
+@media (max-width:720px) {
+  body #truck .wwtruck-shell{display:flex;flex-direction:column}
+  body #truck .wwtruck-shell>.ww-section-head{order:0}
+  body #truck .wwtruck-rail{order:1;min-width:0}
+  body #truck .wwtruck-group-panels{margin-block-end:12px}
+  body #truck .wwtruck-gallery-status{order:5}
+  body main #truck .wwtruck-caption h3{font-size:18px}
+  body #truck .wwtruck-thumbnail-strip {
+    --wwtruck-thumbnail-brightness:.65;
+    overflow-x:auto; gap:6px; padding:0 0 6px; scroll-snap-type:x mandatory;
+  }
+  body #truck .wwtruck-group-panel > .ww-hscroll-shell:not(.ww-hscroll-active) { display: block; }
+  body #truck .wwtruck-thumbnail{padding:4px}
+  html[data-ww-layout="full"] #truck .wwtruck-thumbnail-strip > .wwtruck-thumbnail {
+    flex-basis: calc((100% - 6px) / 2);
+    scroll-snap-align: start;
+  }
+  body #truck .wwtruck-thumbnail-image,body #truck .wwtruck-sleep-diagram.is-thumbnail{height:60px;aspect-ratio:auto;object-fit:cover}
+  body #truck .wwtruck-sleep-diagram.is-thumbnail{width:90px;aspect-ratio:3/2}
+  body #truck .wwtruck-thumbnail-title{margin-top:3px;min-height:2.6em;font-size:11px;line-height:1.3;text-align:center}
+}
+@media (max-width: 360px) {
+  html[data-ww-layout="full"] #truck .wwtruck-thumbnail-strip > .wwtruck-thumbnail { flex-basis: 100%; }
+}
+@media (min-width:721px) {
+  body #truck #wwtruck-group-structure { --wwtruck-preview-width: 68px; --wwtruck-title-wrap: normal; }
+  body #truck .wwtruck-group-panels { margin-block-start: 14px; }
+  body #truck .wwtruck-group-panel > .ww-hscroll-shell { display: block; }
+  body #truck.wwtruck .wwtruck-rail .wwtruck-thumbnail-strip {
+    display: flex; flex-direction: column; gap: 5px; width: 100%; padding: 0; overflow: visible;
+  }
+  body #truck .wwtruck-thumbnail {
+    display: grid; grid-template-columns: var(--wwtruck-preview-width, 56px) minmax(0, 1fr); align-items: center;
+    flex: none; gap: 10px; padding: 5px 10px 5px 5px;
+    border: 0; border-inline-start: 3px solid transparent; border-radius: 2px;
+    background: var(--ww-control-face, #242426); color: var(--muted); text-align: left;
+  }
+  body #truck #wwtruck-group-interior .wwtruck-thumbnail-strip { background: var(--ink); }
+  body #truck #wwtruck-group-interior .wwtruck-thumbnail:not([aria-pressed="true"]):is(:hover, :focus-visible, :active) {
+    background: var(--ww-control-face);
+    color: var(--paper);
+  }
+  body #main > #truck.wwtruck .wwtruck-rail .wwtruck-thumbnail[aria-pressed="true"] {
+    background: var(--paper); color: var(--ink); border-inline-start-color: var(--wade); box-shadow: none;
+  }
+  body #truck .wwtruck-thumbnail > :is(.wwtruck-thumbnail-image, .wwtruck-sleep-diagram.is-thumbnail) {
+    width: var(--wwtruck-preview-width, 56px); height: auto; aspect-ratio: 3 / 2; border-radius: 2px; overflow: hidden; object-fit: cover;
+  }
+  body #truck .wwtruck-thumbnail .wwtruck-plan-labels { display: none; }
+  body #truck .wwtruck-thumbnail-title {
+    min-height: 0; margin: 0; font: 500 12.5px/1.3 var(--r-korean, var(--font-body));
+    text-align: left; white-space: var(--wwtruck-title-wrap, nowrap); overflow: hidden; text-overflow: ellipsis; translate: 0;
+  }
+  body #truck .wwtruck-thumbnail[aria-pressed="true"] .wwtruck-thumbnail-title { font-weight: 700; color: var(--ink); }
+
+  body #truck .wwtruck-shell{display:grid;grid-template-columns:minmax(180px,24%) minmax(0,1fr);gap:0 24px;align-items:start}
+  body #truck .wwtruck-shell>.ww-section-head{grid-column:1/-1;grid-row:1}
+  body #truck .wwtruck-shell>.wwtruck-rail{grid-column:1;grid-row:2/4;min-width:0}
+  body #truck .wwtruck-gallery-stage{grid-column:2;grid-row:2/4}
+  body #truck .wwtruck-gallery-status{grid-column:2;grid-row:5}
+}
+
